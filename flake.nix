@@ -28,7 +28,13 @@
       # point twice; the nixpkgs idiom is to let makeWrapper do it once with
       # the GApps arguments folded in.
       dontWrapGApps = true;
-      makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
+      # Expanded in bash at fixup time, not as a literal argv entry: since
+      # nixpkgs 26.11 wrapGAppsHook4 wraps with makeBinaryWrapper, and
+      # makeCWrapper sees "''${gappsWrapperArgs[@]}" as an unknown argument
+      # rather than word-splitting it the way the shell wrapper did.
+      preFixup = ''
+        makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+      '';
 
       # library, attempt and results import no GTK, so the suite runs here
       # without a display.
