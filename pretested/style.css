@@ -1,34 +1,51 @@
+@define-color pt_bg #171c26;
+@define-color pt_sidebar #12161f;
+@define-color pt_surface #1a202a;
+@define-color pt_border #222b38;
+@define-color pt_text #e6ebf5;
+@define-color pt_text_muted #8c97ab;
+@define-color pt_text_dim #6b7689;
+@define-color pt_highlight #bfd2f8;
+@define-color pt_accent #fd5d33;
+@define-color pt_accent_soft rgba(253, 93, 51, 0.31);
+@define-color pt_on_accent #ffffff;
+@define-color pt_on_accent_soft #ffe3d9;
+@define-color pt_good #2e8b57;
+@define-color pt_bad #cc0000;
+/* Palette above: the default (dark) colors. With pywal, pretested/theme.py
+   redefines them from ~/.cache/wal/gtk-theme.css. */
+
 window {
-    background-color: #171c26;
-    color: #e6ebf5;
+    background-color: @pt_bg;
+    color: @pt_text;
 }
 
-/* The palette below is deliberately dark; set every foreground explicitly so a
-   light system theme cannot leave dark text on the dark background. */
+/* Every foreground is set explicitly so the system theme cannot leave text
+   in a color the palette didn't choose. */
 label {
-    color: #e6ebf5;
+    color: @pt_text;
 }
 button:hover {
     background-image: none;
-    background-color: #fd5d33;
-    color: #fff;
+    background-color: @pt_accent;
+    color: @pt_on_accent;
 }
 
 checkbutton {
     padding: 5px;
-    background-color: #1a202a;
+    background-color: @pt_surface;
     background-image: none;
     font-size: 15pt;
-    color: #e6ebf5;
+    color: @pt_text;
 }
 
 checkbutton:disabled label {
-    color: #8c97ab;
+    color: @pt_text_muted;
 }
 
 button {
-    color: #e6ebf5;
-    background-color: #1a202a;
+    color: @pt_text;
+    background-color: @pt_surface;
 }
 
 .main-container {
@@ -41,15 +58,15 @@ button {
 
 /* --- Subject sidebar --- */
 .sidebar {
-    background-color: #12161f;
+    background-color: @pt_sidebar;
     padding: 20px 10px;
-    border-right: 1px solid #222b38;
+    border-right: 1px solid @pt_border;
 }
 
 .sidebar-title {
     font-size: 11pt;
     font-weight: bold;
-    color: #6b7689;
+    color: @pt_text_dim;
     margin-bottom: 5px;
     padding-left: 8px;
 }
@@ -62,32 +79,32 @@ button {
     padding: 10px 8px;
     border-radius: 5px;
     font-size: 12pt;
-    color: #bfd2f8;
+    color: @pt_highlight;
 }
 
 .subject-row:selected {
-    background-color: #fd5d33;
-    color: #fff;
+    background-color: @pt_accent;
+    color: @pt_on_accent;
     font-weight: bold;
 }
 
 .subject-row:selected label {
-    color: #fff;
+    color: @pt_on_accent;
 }
 
 .sidebar-btn {
     font-size: 10pt;
     padding: 6px;
-    color: #bfd2f8;
+    color: @pt_highlight;
 }
 
 .test-score {
     font-size: 10pt;
-    color: #8c97ab;
+    color: @pt_text_muted;
 }
 
 .test-btn.active .test-score {
-    color: #ffe3d9;
+    color: @pt_on_accent_soft;
 }
 
 .retry-btn {
@@ -96,13 +113,13 @@ button {
 
 .progress-label {
     font-size: 10pt;
-    color: #6b7689;
+    color: @pt_text_dim;
 }
 
 .question-label {
     font-size: 15pt;
     margin-bottom: 10px;
-    color: #e6ebf5;
+    color: @pt_text;
 }
 
 .options-container {
@@ -110,12 +127,12 @@ button {
 }
 
 .feedback-correct {
-    color: #2e8b57;
+    color: @pt_good;
     font-weight: bold;
 }
 
 .feedback-incorrect {
-    color: #cc0000;
+    color: @pt_bad;
     font-weight: bold;
 }
 
@@ -127,7 +144,7 @@ button {
 .result-title {
     font-size: 18pt;
     font-weight: bold;
-    color: #bfd2f8;
+    color: @pt_highlight;
     margin-top: 15px;
 }
 
@@ -138,16 +155,16 @@ button {
 
 .test-btn {
     padding: 5px 15px;
-    background-color: #1a202a;
-    color: #888;
+    background-color: @pt_surface;
+    color: @pt_text_dim;
     border-radius: 5px;
     font-size: 13pt;
 }
 
 .test-btn.active {
     background-image: none; /* Overrides default GTK4 theme */
-    background-color: #fd5d33;
-    color: white;
+    background-color: @pt_accent;
+    color: @pt_on_accent;
     font-weight: bold;
 }
 
@@ -157,7 +174,7 @@ button {
     min-height: 30px;
     border-radius: 1px;
     background-image: none;
-    border: 2px solid #1a202a;
+    border: 2px solid @pt_surface;
     font-weight: bold;
 }
 
@@ -169,30 +186,30 @@ button {
 }
 
 .grid-nav-btn.active {
-    border: 2px solid #fd5d33;
+    border: 2px solid @pt_accent;
 }
 
 .grid-nav-btn.unvisited {
-    background-color: #1a202a;
-    color: #6b7689;
+    background-color: @pt_surface;
+    color: @pt_text_dim;
 }
 
 .grid-nav-btn.visited {
-    background-color: #222b38;
-    color: #bfd2f8;
+    background-color: @pt_border;
+    color: @pt_highlight;
 }
 
 .grid-nav-btn.answered {
-    background-color: #fd5d3350;
-    color: white;
+    background-color: @pt_accent_soft;
+    color: @pt_on_accent;
 }
 
 .grid-nav-btn.correct {
-    background-color: #2e8b57;
-    color: white;
+    background-color: @pt_good;
+    color: @pt_on_accent;
 }
 
 .grid-nav-btn.incorrect {
-    background-color: #cc0000;
-    color: white;
+    background-color: @pt_bad;
+    color: @pt_on_accent;
 }

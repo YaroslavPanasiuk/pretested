@@ -4,10 +4,11 @@ import sys
 import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Gdk', '4.0')
-from gi.repository import Gdk, Gtk
+from gi.repository import Gdk, Gio, GLib, Gtk
 
 from .library import DataError, load_library
 from .results import ResultsStore
+from . import theme
 from .ui import TestWindow
 
 
@@ -23,18 +24,52 @@ class TestApp(Gtk.Application):
 
     def load_css(self):
         # style.css ships inside the package, so this path holds for both a
-        # source checkout and an installed copy.
+        # source checkout and an installed copy. theme.build_css puts the
+        # pywal colors in front when they exist; a file monitor re-applies
+        # them when the wallpaper (and so gtk-theme.css) changes.
         css_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")
         try:
-            css_provider = Gtk.CssProvider()
-            css_provider.load_from_path(css_path)
-            Gtk.StyleContext.add_provider_for_display(
-                Gdk.Display.get_default(),
-                css_provider,
-                Gtk.STYLE_PROVIDER_PRIORITY_USER
-            )
-        except Exception as e:
+            with open(css_path, encoding="utf-8") as f:
+                self._style_css = f.read()
+        except OSError as e:
             print(f"Warning: Failed to load CSS from {css_path}: {e}")
+            return
+        self._css_provider = Gtk.CssProvider()
+        self._apply_css()
+        Gtk.StyleContext.add_provider_for_display(
+            Gdk.Display.get_default(),
+            self._css_provider,
+            Gtk.STYLE_PROVIDER_PRIORITY_USER
+        )
+        self._watch_wal_css()
+
+    def _apply_css(self):
+        wal = theme.read_wal_css(theme.wal_css_path())
+        self._css_provider.load_from_string(theme.build_css(self._style_css, wal))
+
+    def _watch_wal_css(self):
+        self._css_reload_pending = 0
+
+        def reload():
+            self._css_reload_pending = 0
+            self._apply_css()
+            return GLib.SOURCE_REMOVE
+
+        def on_change(_monitor, _file, _other, event):
+            if event in (Gio.FileMonitorEvent.CHANGES_DONE_HINT,
+                         Gio.FileMonitorEvent.CREATED,
+                         Gio.FileMonitorEvent.DELETED,
+                         Gio.FileMonitorEvent.MOVED_IN,
+                         Gio.FileMonitorEvent.RENAMED):
+                # pywal and sed -i rewrite in bursts; reload once.
+                if self._css_reload_pending:
+                    GLib.source_remove(self._css_reload_pending)
+                self._css_reload_pending = GLib.timeout_add(300, reload)
+
+        # Kept on self: a monitor stops when it is garbage collected.
+        self._wal_monitor = Gio.File.new_for_path(theme.wal_css_path()).monitor_file(
+            Gio.FileMonitorFlags.WATCH_MOVES, None)
+        self._wal_monitor.connect("changed", on_change)
 
     def do_activate(self):
         win = self.props.active_window
