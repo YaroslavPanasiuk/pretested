@@ -25,7 +25,7 @@ class TestApp(Gtk.Application):
     def load_css(self):
         # style.css ships inside the package, so this path holds for both a
         # source checkout and an installed copy. theme.build_css puts the
-        # pywal colors in front when they exist; a file monitor re-applies
+        # Matugen colors in front when they exist; a file monitor re-applies
         # them when the wallpaper (and so gtk-theme.css) changes.
         css_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")
         try:
@@ -41,13 +41,13 @@ class TestApp(Gtk.Application):
             self._css_provider,
             Gtk.STYLE_PROVIDER_PRIORITY_USER
         )
-        self._watch_wal_css()
+        self._watch_theme_css()
 
     def _apply_css(self):
-        wal = theme.read_wal_css(theme.wal_css_path())
-        self._css_provider.load_from_string(theme.build_css(self._style_css, wal))
+        colors = theme.read_theme_css(theme.theme_css_path())
+        self._css_provider.load_from_string(theme.build_css(self._style_css, colors))
 
-    def _watch_wal_css(self):
+    def _watch_theme_css(self):
         self._css_reload_pending = 0
 
         def reload():
@@ -61,15 +61,15 @@ class TestApp(Gtk.Application):
                          Gio.FileMonitorEvent.DELETED,
                          Gio.FileMonitorEvent.MOVED_IN,
                          Gio.FileMonitorEvent.RENAMED):
-                # pywal and sed -i rewrite in bursts; reload once.
+                # Matugen and sed -i rewrite in bursts; reload once.
                 if self._css_reload_pending:
                     GLib.source_remove(self._css_reload_pending)
                 self._css_reload_pending = GLib.timeout_add(300, reload)
 
         # Kept on self: a monitor stops when it is garbage collected.
-        self._wal_monitor = Gio.File.new_for_path(theme.wal_css_path()).monitor_file(
+        self._theme_monitor = Gio.File.new_for_path(theme.theme_css_path()).monitor_file(
             Gio.FileMonitorFlags.WATCH_MOVES, None)
-        self._wal_monitor.connect("changed", on_change)
+        self._theme_monitor.connect("changed", on_change)
 
     def do_activate(self):
         win = self.props.active_window

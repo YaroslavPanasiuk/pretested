@@ -12,8 +12,8 @@
 @define-color pt_on_accent_soft #ffe3d9;
 @define-color pt_good #2e8b57;
 @define-color pt_bad #cc0000;
-/* Palette above: the default (dark) colors. With pywal, pretested/theme.py
-   redefines them from ~/.cache/wal/gtk-theme.css. */
+/* Palette above: the default (dark) colors. With Matugen, pretested/theme.py
+   redefines them from ~/.cache/matugen/gtk-theme.css. */
 
 window {
     background-color: @pt_bg;

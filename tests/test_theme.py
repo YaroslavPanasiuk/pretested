@@ -22,37 +22,37 @@ def test_rules_use_named_colors_only():
     assert not re.search(r"\b(white|black)\b", rules_part(read_style()))
 
 
-def test_every_used_name_has_a_default_and_a_wal_mapping():
+def test_every_used_name_has_a_default_and_a_theme_mapping():
     css = read_style()
     used = set(re.findall(r"@(pt_[a-z_]+)", rules_part(css)))
     defaults = set(re.findall(r"^@define-color (pt_[a-z_]+) ", css, re.M))
-    mapped = set(re.findall(r"^@define-color (pt_[a-z_]+) ", theme.WAL_MAPPING, re.M))
+    mapped = set(re.findall(r"^@define-color (pt_[a-z_]+) ", theme.THEME_MAPPING, re.M))
     assert used and used <= defaults
     assert used <= mapped | {"pt_good", "pt_bad"}
 
 
-def test_without_wal_the_stylesheet_is_unchanged():
+def test_without_matugen_the_stylesheet_is_unchanged():
     css = read_style()
     assert theme.build_css(css, None) == css
 
 
-def test_with_wal_colors_come_first_and_mapping_last():
+def test_with_matugen_colors_come_first_and_mapping_last():
     css = read_style()
     out = theme.build_css(css, "@define-color background #ffffff;")
     assert out.startswith("@define-color background #ffffff;")
-    assert out.rstrip().endswith(theme.WAL_MAPPING.rstrip())
+    assert out.rstrip().endswith(theme.THEME_MAPPING.rstrip())
     assert css in out
 
 
-def test_wal_css_path_follows_xdg_cache_home(monkeypatch, tmp_path):
+def test_theme_css_path_follows_xdg_cache_home(monkeypatch, tmp_path):
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
-    assert theme.wal_css_path() == os.path.join(str(tmp_path), "wal", "gtk-theme.css")
+    assert theme.theme_css_path() == os.path.join(str(tmp_path), "matugen", "gtk-theme.css")
     monkeypatch.delenv("XDG_CACHE_HOME")
-    assert theme.wal_css_path() == os.path.expanduser("~/.cache/wal/gtk-theme.css")
+    assert theme.theme_css_path() == os.path.expanduser("~/.cache/matugen/gtk-theme.css")
 
 
-def test_read_wal_css_missing_file_is_none(tmp_path):
-    assert theme.read_wal_css(str(tmp_path / "nope.css")) is None
+def test_read_theme_css_missing_file_is_none(tmp_path):
+    assert theme.read_theme_css(str(tmp_path / "nope.css")) is None
     p = tmp_path / "gtk-theme.css"
     p.write_text("@define-color foreground #000000;")
-    assert theme.read_wal_css(str(p)) == "@define-color foreground #000000;"
+    assert theme.read_theme_css(str(p)) == "@define-color foreground #000000;"
