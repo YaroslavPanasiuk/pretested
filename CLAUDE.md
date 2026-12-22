@@ -6,8 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 "Pretested" — a GTK4 (PyGObject) desktop quiz app for drilling multiple-choice
 exam banks, grouped into subjects that each hold several tests. The repo ships
-one subject with 8 tests (660 Ukrainian-language university questions); the
-subject layer exists so more can be added. Packaged with Nix flakes. See
+two subjects: one with 8 tests (660 Ukrainian-language university questions)
+and *LLM and MAS* (`LLMMAS.json`, 8 tests, 259 English questions on LLMs,
+multi-agent systems and their evaluation). Packaged with Nix flakes. See
 `README.md` for user-facing behaviour, the bank format, and key bindings.
 
 ## Commands

@@ -1,0 +1,4716 @@
+{
+  "id": "llm_basics",
+  "name": "LLM and MAS",
+  "tests": [
+    {
+      "id": "llm_basics",
+      "name": "LLM basics",
+      "questions": [
+        {
+          "question": "According to the introductory LLM lesson, why does the same prompt usually get different answers even though the model is deterministic?",
+          "options": [
+            {
+              "А": "Human feedback from RLHF is applied live to each conversation, shifting predictions."
+            },
+            {
+              "Б": "The model's parameters are re-randomized slightly each time a prompt is submitted."
+            },
+            {
+              "В": "The model processes text in parallel, so the order of its operations varies by run."
+            },
+            {
+              "Г": "The model outputs probabilities and sometimes samples less likely words at random."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "According to the GPT lesson, what happens to the softmax distribution when the temperature T is set to 0?",
+          "options": [
+            {
+              "А": "All of the weight is given to the token that has the maximum value."
+            },
+            {
+              "Б": "Lower-scoring tokens receive more weight than they would at T = 1."
+            },
+            {
+              "В": "The scores are made positive and normalized so that they sum to one."
+            },
+            {
+              "Г": "The distribution becomes uniform across every token in the vocabulary."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "In the GPT lesson, what are logits?",
+          "options": [
+            {
+              "А": "The probabilities that result once softmax has been applied to the final scores."
+            },
+            {
+              "Б": "The learned weights of the unembedding matrix, one row for each vocabulary token."
+            },
+            {
+              "В": "The raw, unnormalized outputs of the last multiplication by the unembedding matrix."
+            },
+            {
+              "Г": "The alignment scores computed as dot products between keys and queries in attention."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What does the GPT lesson say about the tokens that make up a model's vocabulary?",
+          "options": [
+            {
+              "А": "They are always whole words, each assigned one column of the embedding matrix."
+            },
+            {
+              "Б": "They are fixed windows of 2,048 characters that the model reads in parallel."
+            },
+            {
+              "В": "They are vectors whose coordinates were tuned in training to encode meaning."
+            },
+            {
+              "Г": "They are little chunks of text that might be pieces of words or punctuation."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "According to the attention lesson, why does 'mole' start with the same embedding in 'American shrew mole', 'one mole of carbon dioxide' and 'take a biopsy of the mole'?",
+          "options": [
+            {
+              "А": "The initial embedding comes from a lookup table that never sees surrounding words."
+            },
+            {
+              "Б": "Attention runs before the embedding step, and masking hides the neighbouring words."
+            },
+            {
+              "В": "Every token is given one random vector that training never adjusts afterwards."
+            },
+            {
+              "Г": "Only the last vector is used for prediction, so earlier words cannot affect it."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "In the attention lesson, why must attention pack all relevant context into the final vector of the sequence?",
+          "options": [
+            {
+              "А": "The last vector has a larger dimension than the others, so it holds more."
+            },
+            {
+              "Б": "Masking lets only the last vector attend to tokens that come before it."
+            },
+            {
+              "В": "The prediction of the next token is made from the last vector in the sequence."
+            },
+            {
+              "Г": "The last vector is the only one that is passed through the MLP blocks."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "According to the GPT lesson, how is training made more efficient with respect to the vectors in the final layer?",
+          "options": [
+            {
+              "А": "Every vector in the final layer predicts the token before it, so no masking is needed."
+            },
+            {
+              "Б": "Every vector in the final layer simultaneously predicts the token that follows it."
+            },
+            {
+              "В": "Only the last vector is passed through the final layers, which saves computation."
+            },
+            {
+              "Г": "The vectors are processed one word at a time, so each one sees every earlier word."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In the attention lesson, what does masking do during training?",
+          "options": [
+            {
+              "А": "The final token of each example is removed from the input so that the model must predict it."
+            },
+            {
+              "Б": "Entries where later tokens would affect earlier ones are set to negative infinity before softmax."
+            },
+            {
+              "В": "Negative entries in each column are set to zero so that only positive alignment scores remain."
+            },
+            {
+              "Г": "Entries where earlier tokens would influence later ones are set to negative infinity before softmax."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Why does the attention lesson describe context size as a significant limitation?",
+          "options": [
+            {
+              "А": "Masking only works for contexts shorter than 128 tokens."
+            },
+            {
+              "Б": "Each extra token adds new key and query matrices to the model."
+            },
+            {
+              "В": "Its attention pattern grows with the square of the context size."
+            },
+            {
+              "Г": "The embedding dimension must grow to match the context size."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In the attention lesson's adjective-noun example, which embedding is the value matrix multiplied by to produce the change added to 'creature'?",
+          "options": [
+            {
+              "А": "The key vector of 'fluffy', weighted by the square root of the key-query dimension."
+            },
+            {
+              "Б": "The embedding of the informing word, like 'fluffy', weighted by its attention weight."
+            },
+            {
+              "В": "The query vector of 'creature', weighted by its dot product with each adjective's key."
+            },
+            {
+              "Г": "The embedding of 'creature' itself, weighted by the sum of its column of the pattern."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Why does the attention lesson factor the value map into two smaller matrices?",
+          "options": [
+            {
+              "А": "To let the value vectors exchange information with keys before they are summed."
+            },
+            {
+              "Б": "To avoid a full 12,288-by-12,288 value matrix by making the map a low-rank one."
+            },
+            {
+              "В": "To let one of the factors apply masking while the other one applies softmax."
+            },
+            {
+              "Г": "Because value vectors must end up in the 128-dimensional key-query space."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In a GPT-3 multi-headed attention block, how are the outputs of the 96 heads used?",
+          "options": [
+            {
+              "А": "The 96 attention patterns are averaged into one pattern applied to the values."
+            },
+            {
+              "Б": "The head with the largest attention weight is kept and the others are discarded."
+            },
+            {
+              "В": "Each head updates a different layer, so there is one head for each of 96 layers."
+            },
+            {
+              "Г": "Each head proposes a change, and all the changes are added to the embedding."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "According to the attention lesson, roughly what share of GPT-3's parameters lies in its attention blocks?",
+          "options": [
+            {
+              "А": "About two thirds, with most of the remainder in the MLP blocks."
+            },
+            {
+              "Б": "Almost all of them, since each single head holds about 600 million."
+            },
+            {
+              "В": "About one third, with most of the remainder in the MLP blocks."
+            },
+            {
+              "Г": "About one third, with most of the remainder in the embedding matrices."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "How does the attention lesson characterize its example of a head in which adjectives update nouns?",
+          "options": [
+            {
+              "А": "As a documented finding from interpretability research on GPT-3's first layer."
+            },
+            {
+              "Б": "As the behaviour that masking forces every attention head to learn."
+            },
+            {
+              "В": "As a made-up illustration, since real heads are much harder to interpret."
+            },
+            {
+              "Г": "As the only pattern a head can learn, since it has a single query matrix."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In the attention lesson's layout of the attention pattern, what does each column represent after softmax is applied?",
+          "options": [
+            {
+              "А": "The key vector of the word at the top, compared with every other query."
+            },
+            {
+              "Б": "The value vector that will later be added to the word at the top of the column."
+            },
+            {
+              "В": "A distribution over which token comes next after the word at the top."
+            },
+            {
+              "Г": "A distribution of how relevant each word is to the top word of that column."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In the MLP lesson's toy example, what role does the bias of -1 play in the 'Michael Jordan' neuron?",
+          "options": [
+            {
+              "А": "It makes the basketball direction get added even when the neuron is off."
+            },
+            {
+              "Б": "It makes the value negative only when both 'Michael' and 'Jordan' are present."
+            },
+            {
+              "В": "It makes the value positive when either 'Michael' or 'Jordan' is present."
+            },
+            {
+              "Г": "It makes the value positive only if both 'Michael' and 'Jordan' are present."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Why does the MLP lesson say a purely linear detector for 'Michael Jordan' would be inadequate?",
+          "options": [
+            {
+              "А": "It would also partly respond to names like 'Michael Phelps' or 'Alexis Jordan'."
+            },
+            {
+              "Б": "It would have no learned parameters, so it could not be tuned during training."
+            },
+            {
+              "В": "It would need a separate matrix for every name that appears in the training data."
+            },
+            {
+              "Г": "It would let the vectors in the sequence exchange information with one another."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Which statement about ReLU is consistent with the MLP lesson?",
+          "options": [
+            {
+              "А": "It has no learned parameters and passes positive values through unchanged."
+            },
+            {
+              "Б": "It maps each vector from the neuron space back down to the embedding size."
+            },
+            {
+              "В": "It has learned parameters that set the threshold at which each neuron fires."
+            },
+            {
+              "Г": "It is the smoother variant of GELU that most models now prefer in practice."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "In the MLP lesson, how is the down-projection matrix interpreted?",
+          "options": [
+            {
+              "А": "Each column is a query compared against every key in the token sequence."
+            },
+            {
+              "Б": "Each row turns one neuron's value into a probability over the vocabulary."
+            },
+            {
+              "В": "Each row is a yes/no question that one neuron asks of the vector entering the block."
+            },
+            {
+              "Г": "Each column is a direction added to the output, scaled by its neuron's activation."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Which statement correctly contrasts the MLP block with the attention block?",
+          "options": [
+            {
+              "А": "The MLP runs only on the last vector of the sequence; attention runs on every vector."
+            },
+            {
+              "Б": "In the MLP vectors exchange information; in attention, each vector is processed alone."
+            },
+            {
+              "В": "The MLP uses keys, queries and values; attention uses an up and a down projection."
+            },
+            {
+              "Г": "In the MLP every vector is processed alone; in attention, vectors exchange information."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What does the MLP lesson's discussion of superposition imply about individual neurons?",
+          "options": [
+            {
+              "А": "They each represent exactly one token, since the up projection has one row per token."
+            },
+            {
+              "Б": "They rarely represent one clean feature, as features are near-perpendicular directions."
+            },
+            {
+              "В": "They rarely represent any feature, since facts are stored in attention rather than MLPs."
+            },
+            {
+              "Г": "They always represent one clean feature, since each feature needs a perpendicular direction."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "According to the MLP lesson, how does the number of nearly perpendicular vectors that fit in a space change as its dimension grows?",
+          "options": [
+            {
+              "А": "It stays at n, the count of perpendicular vectors."
+            },
+            {
+              "Б": "It grows linearly, matching the dimension exactly."
+            },
+            {
+              "В": "It grows exponentially with the number of dimensions."
+            },
+            {
+              "Г": "It grows quadratically, like an attention pattern."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Why does the MLP lesson suggest superposition matters for scaling?",
+          "options": [
+            {
+              "А": "Ten times the dimensions can store far more than ten times as many ideas."
+            },
+            {
+              "Б": "A model with ten times the neurons needs ten times fewer training examples."
+            },
+            {
+              "В": "Ten times the dimensions can store exactly ten times as many ideas."
+            },
+            {
+              "Г": "A model with ten times the heads can attend over a context ten times as long."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Where does the MLP lesson say research indicates factual recall, such as 'Michael Jordan plays basketball', appears to live?",
+          "options": [
+            {
+              "А": "In the multilayer perceptrons, though how facts are stored is not fully solved."
+            },
+            {
+              "Б": "In the multilayer perceptrons, where the mechanism is now fully understood."
+            },
+            {
+              "В": "In the embedding matrix, since every name has a column of its own in that matrix."
+            },
+            {
+              "Г": "In the attention blocks, since they are what moves information between positions."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does the GPT lesson distinguish the model's weights from the data being processed?",
+          "options": [
+            {
+              "А": "Weights are only the embedding and unembedding matrices; the data is every other matrix."
+            },
+            {
+              "Б": "Weights encode the specific input given to the model; the data is the learned parameters."
+            },
+            {
+              "В": "Weights are the learned parameters; the data encodes the specific input to the model."
+            },
+            {
+              "Г": "Weights change with every new prompt; the data stays fixed once training has finished."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Why does the GPT lesson say the unembedding matrix adds about 617 million more weights?",
+          "options": [
+            {
+              "А": "It has one row for every vocabulary token and a column per embedding dimension."
+            },
+            {
+              "Б": "It has one row per attention head and one column per vocabulary token."
+            },
+            {
+              "В": "It has one row per context position and one column per embedding dimension."
+            },
+            {
+              "Г": "It reuses the embedding matrix, so its weights are counted a second time."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What does the GPT lesson say about using king and queen to illustrate the gender direction in embedding space?",
+          "options": [
+            {
+              "А": "It works only roughly, because embeddings are random until attention updates them."
+            },
+            {
+              "Б": "It works exactly, which is why it serves as the lesson's main example of a direction."
+            },
+            {
+              "В": "It works only roughly, and family relations illustrate the gender direction better."
+            },
+            {
+              "Г": "It fails entirely, because embeddings carry no information about word meaning."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In the GPT lesson's plurality example, what happens when the difference between 'cats' and 'cat' is dotted with other embeddings?",
+          "options": [
+            {
+              "А": "Singular nouns give higher values, and 'one' through 'four' give decreasing values."
+            },
+            {
+              "Б": "Plural nouns give higher values, and 'one' through 'four' give increasing values."
+            },
+            {
+              "В": "All nouns give values near zero, since the direction is perpendicular to every noun."
+            },
+            {
+              "Г": "Plural nouns give higher values, but numbers give values that stay close to zero."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What requirement does the GPT lesson state for the input to a deep learning model?",
+          "options": [
+            {
+              "А": "It has to be formatted as one vector whose length equals the context size."
+            },
+            {
+              "Б": "It has to be formatted as labeled examples paired with human-written answers."
+            },
+            {
+              "В": "It has to be formatted as a sequence of whole words drawn from a fixed dictionary."
+            },
+            {
+              "Г": "It has to be formatted as an array of real numbers, which may be a tensor."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What does GPT-3's context size of 2,048 mean, according to the GPT lesson?",
+          "options": [
+            {
+              "А": "Each attention head has 2,048 query rows, limiting how many words it can match."
+            },
+            {
+              "Б": "The network processes 2,048 vectors at once, limiting how much prior text it uses."
+            },
+            {
+              "В": "The vocabulary contains 2,048 tokens, limiting which words the model can predict."
+            },
+            {
+              "Г": "Each embedding vector has 2,048 coordinates, limiting how much meaning it can hold."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "According to the introductory LLM lesson, why is reinforcement learning with human feedback needed after pre-training?",
+          "options": [
+            {
+              "А": "Auto-completing random internet text is very different from being a good assistant."
+            },
+            {
+              "Б": "Human workers set the parameters directly, replacing those learned in pre-training."
+            },
+            {
+              "В": "Pre-training leaves the parameters random, so human feedback is needed to set them."
+            },
+            {
+              "Г": "Pre-training cannot be parallelized, so humans must label each prediction one by one."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "In the introductory lesson's description of pre-training, what does backpropagation do after the model makes a prediction on one example?",
+          "options": [
+            {
+              "А": "It adds the true last word to the vocabulary so it can be predicted next time."
+            },
+            {
+              "Б": "It tweaks the parameters so the true last word becomes slightly more likely."
+            },
+            {
+              "В": "It tweaks the parameters so the predicted word becomes certain for that example."
+            },
+            {
+              "Г": "It flags the prediction as unhelpful so that a human worker can correct it."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What distinguished the transformer from most earlier language models, according to the introductory lesson?",
+          "options": [
+            {
+              "А": "It takes in all of the text at once, in parallel, instead of one word at a time."
+            },
+            {
+              "Б": "It reads the text one word at a time, which lets it run in parallel on GPUs."
+            },
+            {
+              "В": "It needs no training data, because its designers set its parameters by hand."
+            },
+            {
+              "Г": "It was the first model to assign a probability to every possible next word."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Why does the introductory lesson say it is hard to explain why a model makes a particular prediction?",
+          "options": [
+            {
+              "А": "Its attention patterns are hidden by masking, which blocks all later inspection."
+            },
+            {
+              "Б": "Its behaviour emerges from tuning vast numbers of parameters no human sets."
+            },
+            {
+              "В": "Its predictions are random, so no two runs produce outputs that can be compared."
+            },
+            {
+              "Г": "Its parameters are chosen by engineers, but the code that sets them is secret."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "According to the Understanding AI explainer, why do LLMs not need hand-labeled training data?",
+          "options": [
+            {
+              "А": "They store facts in feed-forward layers, which learn without any examples."
+            },
+            {
+              "Б": "They use human feedback in place of labels from the very start of training."
+            },
+            {
+              "В": "They learn by predicting the next word in ordinary text that carries no labels."
+            },
+            {
+              "Г": "They copy labels from earlier models such as word2vec trained on Google News."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In the Understanding AI explainer's Warsaw example, what happened when 'The capital of Poland is Warsaw' was added to the prompt after a feed-forward layer had been disabled?",
+          "options": [
+            {
+              "А": "The model predicted Warsaw again, because attention copied the name from the prompt."
+            },
+            {
+              "Б": "The model still failed, because only feed-forward layers are able to supply facts."
+            },
+            {
+              "В": "The model predicted Warsaw again, because the disabled layer was retrained on it."
+            },
+            {
+              "Г": "The model predicted Warsaw again, because a feed-forward layer read the whole prompt."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What did the Brown University study described in the Understanding AI explainer find about a feed-forward step in layer 20?",
+          "options": [
+            {
+              "А": "It added a vector that turned Poland into Warsaw; a different vector was needed for China."
+            },
+            {
+              "Б": "It added a vector that turned Warsaw into Poland, mapping each capital to its country."
+            },
+            {
+              "В": "It copied the word Warsaw from earlier in the prompt into the vector for Poland."
+            },
+            {
+              "Г": "It added a vector turning Poland into Warsaw; the same vector turned China into Beijing."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What did the 2020 Tel Aviv University paper cited in the Understanding AI explainer find about feed-forward neurons across layers?",
+          "options": [
+            {
+              "А": "Neurons matched textual patterns only in attention layers and never in the feed-forward layers."
+            },
+            {
+              "Б": "Early-layer neurons matched specific words; later-layer ones matched broader semantic patterns."
+            },
+            {
+              "В": "Early-layer neurons matched broader semantic patterns; later-layer neurons matched specific words."
+            },
+            {
+              "Г": "Neurons in every layer matched only single specific words and never phrases or broader topics."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In the Redwood Research study of GPT-2 described in the Understanding AI explainer, what did the Subject Inhibition Heads do?",
+          "options": [
+            {
+              "А": "They copied the name 'Mary' into the final position."
+            },
+            {
+              "Б": "They resolved whether 'drink' was a noun or a verb."
+            },
+            {
+              "В": "They flagged that 'John' appeared twice in the sentence."
+            },
+            {
+              "Г": "They blocked the Name Mover Heads from copying 'John'."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In the Understanding AI explainer's 'John wants his bank to cash the' example, how does information about John reach 'his'?",
+          "options": [
+            {
+              "А": "The query for 'his' seeks a male noun, the key for 'John' matches, and information moves into 'his'."
+            },
+            {
+              "Б": "The key for 'his' seeks a male noun, the query for 'John' matches, and information moves into 'John'."
+            },
+            {
+              "В": "A feed-forward layer reads both words at once and links the pronoun to the name it refers to."
+            },
+            {
+              "Г": "The query for 'his' seeks a male noun, the key for 'John' matches, and information moves into 'John'."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Which concern about the theory-of-mind results does the Understanding AI explainer report?",
+          "options": [
+            {
+              "А": "Results were consistent across every other theory-of-mind task tested."
+            },
+            {
+              "Б": "GPT-4 scored lower than GPT-3, suggesting that scale reduced ability."
+            },
+            {
+              "В": "Small changes to the false-belief task made GPT-3 perform much worse."
+            },
+            {
+              "Г": "The researchers proved that the models had no understanding at all."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What made the TikZ unicorn example in the Understanding AI explainer notable?",
+          "options": [
+            {
+              "А": "GPT-4, trained only on text, put a removed horn back in the right place."
+            },
+            {
+              "Б": "GPT-4 refused to restore the horn because it had never seen a unicorn."
+            },
+            {
+              "В": "GPT-3 drew a detailed, realistic unicorn on its very first attempt."
+            },
+            {
+              "Г": "GPT-4 was trained on images of unicorns, so it could draw them accurately."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Where do the authors of the Understanding AI explainer land on whether LLMs truly understand language?",
+          "options": [
+            {
+              "А": "They conclude LLMs understand exactly as people do, given the test results."
+            },
+            {
+              "Б": "They leave it open and focus on whether models reliably answer correctly."
+            },
+            {
+              "В": "They expect the question to be settled once GPT-4's architecture is public."
+            },
+            {
+              "Г": "They conclude LLMs are stochastic parrots, because they only predict words."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What reason does the Understanding AI explainer give for why next-word prediction can produce capable models?",
+          "options": [
+            {
+              "А": "Prediction requires hand-labeled facts about the world, which models then memorize."
+            },
+            {
+              "Б": "Prediction is unrelated to how brains work, which frees models from human limits."
+            },
+            {
+              "В": "Models see far fewer words than children do, so prediction forces efficient learning."
+            },
+            {
+              "Г": "Language reflects the world's structure, so predicting it teaches about the world."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Which statement about word vectors matches the Understanding AI explainer?",
+          "options": [
+            {
+              "А": "Two dimensions suffice for most words, as the Washington DC example shows."
+            },
+            {
+              "Б": "Words with similar meanings are placed far apart so they stay distinguishable."
+            },
+            {
+              "В": "Vector arithmetic can capture analogies, so the vectors are free of human biases."
+            },
+            {
+              "Г": "Vector arithmetic can capture analogies, and the vectors can absorb human biases."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In the Understanding AI explainer's faucet analogy, what do the squirrels that adjust the valves represent?",
+          "options": [
+            {
+              "А": "The forward pass, in which water shows which faucet it comes out of."
+            },
+            {
+              "Б": "The backpropagation algorithm adjusting weights in the backward pass."
+            },
+            {
+              "В": "The human workers who flag unhelpful predictions after pre-training."
+            },
+            {
+              "Г": "The attention heads, which move information between different pipes."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Why does the Understanding AI explainer use sentences such as 'the professor urged the student to do her homework'?",
+          "options": [
+            {
+              "А": "To show that feed-forward layers exchange information between words."
+            },
+            {
+              "Б": "To show that each word keeps one meaning regardless of its context."
+            },
+            {
+              "В": "To show that resolving ambiguity can require knowledge of the world."
+            },
+            {
+              "Г": "To show that models operate on word fragments rather than words."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "According to the GPT lesson, how does a GPT-based chatbot produce a longer piece of text?",
+          "options": [
+            {
+              "А": "It predicts the whole reply at once, because transformers process text in parallel."
+            },
+            {
+              "Б": "It predicts every token of the reply first and then reorders them by probability."
+            },
+            {
+              "В": "It repeatedly predicts a distribution, samples a token, appends it, and predicts again."
+            },
+            {
+              "Г": "It picks the most likely token every time, so the reply is fixed for a given prompt."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In the GPT lesson, what is the point of the example in which 'king' is pulled toward a king in Scotland who murdered his predecessor?",
+          "options": [
+            {
+              "А": "Embeddings encode only position, so all meaning must be supplied by the MLP."
+            },
+            {
+              "Б": "Vectors absorb context as they pass through the network, gaining specificity."
+            },
+            {
+              "В": "The unembedding matrix stores a separate vector for each sense of every word."
+            },
+            {
+              "Г": "The initial embedding lookup already includes information from surrounding words."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What purpose does the introductory LLM lesson give for the feed-forward (multilayer perceptron) operation?",
+          "options": [
+            {
+              "А": "It gives the model extra capacity to store more language patterns learned in training."
+            },
+            {
+              "Б": "It turns the last vector into a probability for every possible next word in the text."
+            },
+            {
+              "В": "It lets the lists of numbers exchange information to refine their meanings in context."
+            },
+            {
+              "Г": "It converts each word into a long list of numbers before the first layer is applied."
+            }
+          ],
+          "answer": "А"
+        }
+      ]
+    },
+    {
+      "id": "llm_training",
+      "name": "LLM training, alignment and prompting",
+      "questions": [
+        {
+          "question": "In the Hugging Face RLHF explainer, why does the reward used for RL fine-tuning include a KL-divergence penalty against the initial model?",
+          "options": [
+            {
+              "А": "It forces the reward model to output calibrated scalar scores for every generated text."
+            },
+            {
+              "Б": "Without it the policy can drift into gibberish that still earns a high reward-model score."
+            },
+            {
+              "В": "It lets the initial model receive gradient updates in step with the policy being tuned."
+            },
+            {
+              "Г": "It removes the need to collect human preference rankings before starting RL training."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Why does the Hugging Face RLHF explainer have annotators rank outputs instead of giving each one a scalar score?",
+          "options": [
+            {
+              "А": "PPO can only consume ordinal comparisons, so scalar scores could not be used as rewards."
+            },
+            {
+              "Б": "Rankings let the reward model be trained without being a language model of any kind."
+            },
+            {
+              "В": "Scalar scores from different people are uncalibrated and noisy; rankings are cleaner."
+            },
+            {
+              "Г": "Rankings eliminate disagreement between annotators, which scalar ratings always contain."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "According to the Hugging Face RLHF explainer, what role does the initial (frozen) language model play during RL fine-tuning?",
+          "options": [
+            {
+              "А": "Its token probabilities on the policy's text supply the reference for the KL penalty."
+            },
+            {
+              "Б": "It produces the scalar preference reward that PPO maximizes for every sampled text."
+            },
+            {
+              "В": "It generates the candidate texts that the reward model then scores for the policy."
+            },
+            {
+              "Г": "It is updated jointly with the policy so both track the reward model's preferences."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does the Hugging Face RLHF explainer characterize PPO as an update rule?",
+          "options": [
+            {
+              "А": "Offline, learning entirely from a fixed logged dataset of rankings with no new samples."
+            },
+            {
+              "Б": "Actor-critic with no step constraint, run synchronously as in DeepMind's Gopher work."
+            },
+            {
+              "В": "Off-policy, reusing every past batch from a replay buffer to make updates more stable."
+            },
+            {
+              "Г": "On-policy, using only the current batch, and a trust-region method that constrains steps."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In Lilian Weng's prompt-engineering post, which of the biases identified by Zhao et al. (2021) is 'recency bias'?",
+          "options": [
+            {
+              "А": "The tendency to produce frequent tokens more often than rare ones in the vocabulary."
+            },
+            {
+              "Б": "The tendency to output whichever label dominates among the few-shot examples."
+            },
+            {
+              "В": "The tendency to repeat the label of the example placed at the end of the prompt."
+            },
+            {
+              "Г": "The tendency to prefer whatever answer option is listed first in the question."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What did Lu et al. (2022), as summarized in Weng's prompt-engineering post, find about the order of few-shot examples?",
+          "options": [
+            {
+              "А": "Neither larger models nor more examples reduce the variance across example permutations."
+            },
+            {
+              "Б": "Order sensitivity disappears once at least eight examples are included in the prompt."
+            },
+            {
+              "В": "An order that works well for one model transfers reliably to other models as well."
+            },
+            {
+              "Г": "Larger models remove sensitivity to order, though adding more examples does not help."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "According to Weng's prompt-engineering post, when is the benefit of chain-of-thought prompting most pronounced?",
+          "options": [
+            {
+              "А": "Equally on every kind of task, provided the demonstrations include reasoning chains."
+            },
+            {
+              "Б": "On simple tasks when using small models, which benefit most from explicit rationales."
+            },
+            {
+              "В": "On text classification with many labels, where rationales help separate the classes."
+            },
+            {
+              "Г": "On complicated reasoning tasks when using large models, with small gains on simple tasks."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Which technique does Weng's prompt-engineering post describe as self-consistency sampling?",
+          "options": [
+            {
+              "А": "Fine-tuning on reasoning chains that reached correct answers and repeating the process."
+            },
+            {
+              "Б": "Sampling several outputs at temperature above zero and taking a majority vote."
+            },
+            {
+              "В": "Asking the model to check its single greedy answer step by step before it is returned."
+            },
+            {
+              "Г": "Exploring a tree of intermediate thoughts with BFS or DFS and a classifier prompt."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "According to Fu et al. (2023), as summarized by Weng, which demonstrations work better for chain-of-thought prompting?",
+          "options": [
+            {
+              "А": "Demonstrations that label steps as 'step i' perform better than newline-separated ones."
+            },
+            {
+              "Б": "Demonstrations whose reasoning chains contain more steps tend to perform better."
+            },
+            {
+              "В": "Demonstrations with shorter chains perform better because fewer errors accumulate."
+            },
+            {
+              "Г": "Demonstrations whose answers are voted on across all chains rather than complex ones."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In Toolformer, as described by Weng, when is a candidate API-call annotation kept in the training data?",
+          "options": [
+            {
+              "А": "When a human annotator confirms that the API call returns a factually correct answer."
+            },
+            {
+              "Б": "When the call's output can be chained into the input of another tool in the toolbox."
+            },
+            {
+              "В": "When adding the call and its result lowers the loss on the following tokens."
+            },
+            {
+              "Г": "When the calculator or search engine returns any non-empty result for the call."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "How does Auto-CoT, as described in Weng's prompt-engineering post, construct its demonstrations?",
+          "options": [
+            {
+              "А": "It clusters questions with k-means and builds a zero-shot CoT rationale per cluster."
+            },
+            {
+              "Б": "It optimizes continuous prefix tokens in embedding space by gradient descent."
+            },
+            {
+              "В": "It retrieves the k questions nearest the test question in embedding space as examples."
+            },
+            {
+              "Г": "It scores candidate examples by the probability the LM assigns to their gold answers."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does Weng's hallucination post define extrinsic hallucination?",
+          "options": [
+            {
+              "А": "Output that follows the requested format but omits fields the instruction required."
+            },
+            {
+              "Б": "Output that is inconsistent with the source content provided in the model's context."
+            },
+            {
+              "В": "Output that contradicts an earlier sentence produced within the same response."
+            },
+            {
+              "Г": "Output not grounded in the pretraining data, used as a proxy for world knowledge."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What did Gekhman et al. (2024), as reported by Weng, find about fine-tuning on examples that contain new knowledge?",
+          "options": [
+            {
+              "А": "They are fit quickly but are forgotten again before fine-tuning has finished."
+            },
+            {
+              "Б": "They are fit more slowly than known examples and, once fit, increase hallucination."
+            },
+            {
+              "В": "They are fit at the same rate as known examples and do not change hallucination."
+            },
+            {
+              "Г": "They reduce hallucination on known examples by forcing the model to recheck facts."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In Gekhman et al. (2024), as reported by Weng, when was the best development performance reached?",
+          "options": [
+            {
+              "А": "When most Known examples had been fit but only a few of the Unknown examples."
+            },
+            {
+              "Б": "When the HighlyKnown examples had been fit and none of the MaybeKnown examples."
+            },
+            {
+              "В": "When every Unknown example had been fit, after the Known examples were learned."
+            },
+            {
+              "Г": "Before any example of the Known group had been fit by the fine-tuned model."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "In the F1@K metric used with SAFE, as described by Weng, what does the recall term R_K = min(S/K, 1) capture?",
+          "options": [
+            {
+              "А": "How often the SAFE search agent agrees with human raters on the same facts."
+            },
+            {
+              "Б": "The number of Google Search queries the agent issues for each atomic fact."
+            },
+            {
+              "В": "The fraction of all atomic facts in the response that the search agent supports."
+            },
+            {
+              "Г": "Whether the response contains enough supported facts, counting at most K of them."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What did Kadavath et al. (2022), as reported by Weng, find about calibration?",
+          "options": [
+            {
+              "А": "Calibration stays poor at every model scale until RLHF is applied to the model."
+            },
+            {
+              "Б": "Models are calibrated on free-form answers but not on lettered multiple-choice questions."
+            },
+            {
+              "В": "Models are well calibrated on lettered multiple-choice questions, and RLHF worsens this."
+            },
+            {
+              "Г": "RLHF improves calibration on multiple-choice questions, and higher temperature hurts it."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In Chain-of-Verification, as described by Weng, what is the weakness of the 'joint' execution variant?",
+          "options": [
+            {
+              "А": "Every verification question requires a Google Search call before it can be answered."
+            },
+            {
+              "Б": "The baseline response stays in context, so its hallucinations can simply be repeated."
+            },
+            {
+              "В": "Planning is done in a separate pass, which doubles the number of model calls needed."
+            },
+            {
+              "Г": "Verification questions are answered without access to any of the original context."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What premise motivates factual-nucleus sampling (Lee et al., 2022), as described by Weng?",
+          "options": [
+            {
+              "А": "Nucleus sampling scores better than greedy decoding on the FactualityPrompt benchmark."
+            },
+            {
+              "Б": "Higher sampling temperature improves calibration and therefore factual precision."
+            },
+            {
+              "В": "Randomness harms factuality more in the later part of a sentence than at its start."
+            },
+            {
+              "Г": "Greedy decoding produces repetition that evaluators mistake for hallucination."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Why, according to Weng's discussion of FLAME, can RLHF make a model's factuality worse?",
+          "options": [
+            {
+              "А": "Human raters often prefer longer, more detailed answers, rewarding unsupported claims."
+            },
+            {
+              "Б": "Reward models cannot score texts longer than a single sentence, so facts are ignored."
+            },
+            {
+              "В": "The KL penalty prevents the policy from learning any facts absent from pretraining."
+            },
+            {
+              "Г": "Preference datasets contain no prompts that require factual knowledge to answer."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does byte-pair encoding (BPE) build a tokenizer vocabulary?",
+          "options": [
+            {
+              "А": "It encodes each character by its Unicode code point and never merges any of them."
+            },
+            {
+              "Б": "It keeps the segmentation of highest unigram likelihood by pruning a large vocabulary."
+            },
+            {
+              "В": "It splits text on whitespace and assigns every distinct word its own token ID."
+            },
+            {
+              "Г": "It repeatedly merges the most frequent adjacent pair of tokens into a new token."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Why is feeding a transformer raw bytes, with no merges, a poor tokenization choice for language modeling?",
+          "options": [
+            {
+              "А": "The vocabulary becomes too large to fit in the model's embedding matrix."
+            },
+            {
+              "Б": "The compression ratio is too high, so information in the text is discarded."
+            },
+            {
+              "В": "Sequences become very long, which is costly because attention scales quadratically."
+            },
+            {
+              "Г": "Bytes cannot represent characters outside English, so multilingual text is lost."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which set of architecture choices has become the common default in modern decoder-only LLMs, replacing the original transformer's?",
+          "options": [
+            {
+              "А": "Post-norm residual blocks, RMSNorm, a ReLU feed-forward and ALiBi attention biases."
+            },
+            {
+              "Б": "Post-norm residual blocks, LayerNorm with bias, a ReLU feed-forward and learned positions."
+            },
+            {
+              "В": "Pre-norm residual blocks, BatchNorm, a GeLU feed-forward and sinusoidal positions."
+            },
+            {
+              "Г": "Pre-norm residual blocks, RMSNorm, a SwiGLU feed-forward and rotary position embeddings."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "How do rotary position embeddings (RoPE) encode position?",
+          "options": [
+            {
+              "А": "They add a learned vector for each absolute position to the input token embedding."
+            },
+            {
+              "Б": "They rotate query and key vectors so their dot product depends on relative position."
+            },
+            {
+              "В": "They concatenate a sinusoidal position code to every value vector in each head."
+            },
+            {
+              "Г": "They add a bias to attention scores that grows linearly with the distance between tokens."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What did the Chinchilla scaling-law work conclude about compute-optimal training?",
+          "options": [
+            {
+              "А": "Parameters and tokens should grow in proportion, about 20 tokens per parameter."
+            },
+            {
+              "Б": "Roughly two training tokens per parameter is the compute-optimal ratio at every scale."
+            },
+            {
+              "В": "Parameters should grow much faster than data, as earlier fits by Kaplan et al. suggested."
+            },
+            {
+              "Г": "Training data should stay fixed while all additional compute goes into more parameters."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does language-model loss typically depend on training compute in scaling-law studies?",
+          "options": [
+            {
+              "А": "As step-wise drops that occur once per order of magnitude of extra compute."
+            },
+            {
+              "Б": "As a linear decrease that continues at a constant rate until a fixed floor."
+            },
+            {
+              "В": "As an exponential decay, which appears as a straight line on linear-log axes."
+            },
+            {
+              "Г": "As a power law, which appears as a roughly straight line on log-log axes."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What is train-test contamination in LLM evaluation?",
+          "options": [
+            {
+              "А": "Benchmark items appear in the pretraining data, so scores overstate true capability."
+            },
+            {
+              "Б": "Evaluators see model outputs before labeling, so human scores become biased."
+            },
+            {
+              "В": "Test prompts are paraphrased between runs, so scores cannot be compared over time."
+            },
+            {
+              "Г": "The model is fine-tuned on the scoring rubric, so the judge favors its outputs."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does Direct Preference Optimization (DPO) differ from the classic RLHF pipeline?",
+          "options": [
+            {
+              "А": "It rewards the policy only for outputs that pass automatically checkable tests."
+            },
+            {
+              "Б": "It trains a reward model on preference pairs and then runs PPO with a KL penalty."
+            },
+            {
+              "В": "It trains the policy directly on preference pairs, with no reward model or RL loop."
+            },
+            {
+              "Г": "It fine-tunes the policy only on demonstrations written by human labelers."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What defines reinforcement learning with verifiable rewards (RLVR), the approach behind recent reasoning models?",
+          "options": [
+            {
+              "А": "Rewards come from the KL divergence between the policy and the supervised model."
+            },
+            {
+              "Б": "Rewards come from checkable outcomes, such as correct math answers or passed tests."
+            },
+            {
+              "В": "Rewards come from the model's own confidence in each reasoning step it produces."
+            },
+            {
+              "Г": "Rewards come from a learned model of which response human labelers would prefer."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "How does GRPO estimate the advantage of a sampled response?",
+          "options": [
+            {
+              "А": "By measuring the KL divergence of the response from the reference policy's output."
+            },
+            {
+              "Б": "By comparing its reward with those of other responses sampled for the same prompt."
+            },
+            {
+              "В": "By subtracting the prediction of a separately trained value network for that prompt."
+            },
+            {
+              "Г": "By ranking it against human-written reference answers collected for the prompt."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Why does Andrej Karpathy's 'Deep Dive into LLMs' advise letting a model spread its reasoning over many tokens?",
+          "options": [
+            {
+              "А": "More tokens let the model update its weights during the conversation."
+            },
+            {
+              "Б": "Longer outputs make sampling deterministic, so answers become repeatable."
+            },
+            {
+              "В": "Tokenizers merge long reasoning into fewer tokens, which saves compute."
+            },
+            {
+              "Г": "Each generated token receives only a limited, fixed amount of computation."
+            }
+          ],
+          "answer": "Г"
+        }
+      ]
+    },
+    {
+      "id": "mas_foundations",
+      "name": "MAS foundations and game theory",
+      "questions": [
+        {
+          "question": "What defines a Nash equilibrium?",
+          "options": [
+            {
+              "А": "No player can gain by changing strategy, whatever strategies the others choose."
+            },
+            {
+              "Б": "No player can gain by unilaterally changing strategy, given the others' strategies."
+            },
+            {
+              "В": "No other outcome makes some player better off without making another worse off."
+            },
+            {
+              "Г": "Each player's strategy maximizes the worst payoff the others could force on them."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Which statement about the Prisoner's Dilemma is correct?",
+          "options": [
+            {
+              "А": "It has no pure-strategy Nash equilibrium, only a mixed-strategy one."
+            },
+            {
+              "Б": "Mutual cooperation is its unique Nash equilibrium and is Pareto optimal."
+            },
+            {
+              "В": "Its unique Nash equilibrium is Pareto-dominated by mutual cooperation."
+            },
+            {
+              "Г": "Its Nash equilibrium is the only Pareto-optimal outcome of the game."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which statement about Matching Pennies is correct?",
+          "options": [
+            {
+              "А": "It has no pure equilibrium, and its unique equilibrium mixes each action 50/50."
+            },
+            {
+              "Б": "It has two pure-strategy equilibria, one for each way the coins can match."
+            },
+            {
+              "В": "It has no Nash equilibrium at all, because it is a zero-sum game."
+            },
+            {
+              "Г": "Its unique equilibrium has one player mixing and the other playing a pure action."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What does Nash's existence theorem guarantee?",
+          "options": [
+            {
+              "А": "Every finite game has at least one Nash equilibrium in pure strategies."
+            },
+            {
+              "Б": "Every finite two-player zero-sum game, and only such a game, has an equilibrium."
+            },
+            {
+              "В": "Every finite game has exactly one Nash equilibrium, possibly in mixed strategies."
+            },
+            {
+              "Г": "Every finite game has at least one Nash equilibrium, possibly in mixed strategies."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In a mixed-strategy Nash equilibrium, why must a player be indifferent among the pure strategies in the support?",
+          "options": [
+            {
+              "А": "Pure strategies outside the support always pay more than those inside it."
+            },
+            {
+              "Б": "The opponent's strategy is pure, so every action yields the same payoff."
+            },
+            {
+              "В": "Indifference is assumed by definition, since mixing is chosen at random."
+            },
+            {
+              "Г": "If one were strictly better, the player would move all probability onto it."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "How does iterated elimination of strictly dominated strategies differ from elimination of weakly dominated strategies?",
+          "options": [
+            {
+              "А": "With weak dominance the surviving strategies never depend on the order of removal."
+            },
+            {
+              "Б": "With strict dominance the surviving strategies do not depend on the order of removal."
+            },
+            {
+              "В": "With weak dominance no strategy used in any Nash equilibrium can ever be removed."
+            },
+            {
+              "Г": "With strict dominance the procedure always ends in a single surviving strategy profile."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What does the minimax theorem state for finite two-player zero-sum games?",
+          "options": [
+            {
+              "А": "Each player's maximin value equals the minimax value, which is the equilibrium payoff."
+            },
+            {
+              "Б": "A pure-strategy equilibrium always exists, and both players' payoffs are equal to zero."
+            },
+            {
+              "В": "The player who moves second can always guarantee a strictly positive expected payoff."
+            },
+            {
+              "Г": "Each player's maximin value is strictly less than the payoff at any Nash equilibrium."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What defines a correlated equilibrium?",
+          "options": [
+            {
+              "А": "Each player's mixed strategy is a best response to the independent mixes of the others."
+            },
+            {
+              "Б": "Each player's strategy remains a best response under small random trembles by others."
+            },
+            {
+              "В": "Given a recommendation drawn from a joint distribution, no player gains by deviating."
+            },
+            {
+              "Г": "No coalition of players can jointly deviate in a way that benefits all of its members."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "How are Nash equilibria and correlated equilibria related?",
+          "options": [
+            {
+              "А": "The two sets are disjoint, since one needs a mediator and the other does not."
+            },
+            {
+              "Б": "The two sets coincide in every finite game that has at least two players."
+            },
+            {
+              "В": "Every correlated equilibrium is a Nash equilibrium, but not every Nash one is correlated."
+            },
+            {
+              "Г": "Every Nash equilibrium is a correlated equilibrium, but not every correlated one is Nash."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What does subgame perfection add to the Nash equilibrium concept in extensive-form games?",
+          "options": [
+            {
+              "А": "Strategies must form an equilibrium in every subgame, ruling out non-credible threats."
+            },
+            {
+              "Б": "Strategies must maximize the sum of payoffs in every subgame that can be reached."
+            },
+            {
+              "В": "Strategies must be pure in every subgame, ruling out any randomization by players."
+            },
+            {
+              "Г": "Strategies must be best responses only along the path of play that actually occurs."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What does backward induction predict for a Prisoner's Dilemma repeated a known, finite number of times?",
+          "options": [
+            {
+              "А": "Cooperation in every round, since the threat of punishment is credible."
+            },
+            {
+              "Б": "Alternation between cooperation and defection, starting with cooperation."
+            },
+            {
+              "В": "Defection in every round, starting from the last round and working backwards."
+            },
+            {
+              "Г": "Cooperation in every round except the last, where both players defect."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What does the folk theorem for infinitely repeated games state?",
+          "options": [
+            {
+              "А": "Cooperation can be sustained only when the stage game has no pure Nash equilibrium."
+            },
+            {
+              "Б": "Any feasible payoff profile above each player's minmax value can be sustained if players are patient."
+            },
+            {
+              "В": "Any feasible payoff profile can be sustained, including ones below a player's minmax value."
+            },
+            {
+              "Г": "Only the stage-game Nash equilibrium payoffs can be sustained in the repeated game."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Which strategy is tit-for-tat in the repeated Prisoner's Dilemma?",
+          "options": [
+            {
+              "А": "Defect in the first round, then copy the opponent's move from the previous round."
+            },
+            {
+              "Б": "Cooperate in every round regardless of what the opponent has done before."
+            },
+            {
+              "В": "Cooperate until the opponent defects once, then defect in every later round."
+            },
+            {
+              "Г": "Cooperate in the first round, then copy the opponent's move from the previous round."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In an infinitely repeated Prisoner's Dilemma with discounting, when can cooperation be sustained in equilibrium?",
+          "options": [
+            {
+              "А": "Only when players can sign binding contracts that enforce cooperation."
+            },
+            {
+              "Б": "For every discount factor, because the game never reaches a final round."
+            },
+            {
+              "В": "Only when the discount factor is high enough that the future outweighs a one-time gain."
+            },
+            {
+              "Г": "Only when the discount factor is low enough that players value the present above all."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "How is a player's Shapley value defined in a coalitional game?",
+          "options": [
+            {
+              "А": "The player's marginal contribution averaged over every order of coalition formation."
+            },
+            {
+              "Б": "The value of the coalition containing only that player, with no others present."
+            },
+            {
+              "В": "The player's marginal contribution when joining last, after all other players are in."
+            },
+            {
+              "Г": "The grand coalition's value divided equally among all players in the game."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Which set of axioms uniquely characterizes the Shapley value?",
+          "options": [
+            {
+              "А": "Anonymity, monotonicity, independence and efficiency."
+            },
+            {
+              "Б": "Symmetry, dummy player, additivity and efficiency."
+            },
+            {
+              "В": "Symmetry, dummy player, additivity and core stability."
+            },
+            {
+              "Г": "Efficiency, individual rationality, fairness and convexity."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What is the core of a coalitional game?",
+          "options": [
+            {
+              "А": "The set of allocations in which every player receives exactly their Shapley value."
+            },
+            {
+              "Б": "The smallest coalition whose value equals the value of the grand coalition."
+            },
+            {
+              "В": "The set of allocations that no coalition can improve on by breaking away on its own."
+            },
+            {
+              "Г": "The set of players whose marginal contribution is positive in every coalition."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which statement correctly contrasts the core with the Shapley value?",
+          "options": [
+            {
+              "А": "The core can be empty, while the Shapley value always exists and is unique."
+            },
+            {
+              "Б": "The Shapley value can be empty, while the core always exists and is unique."
+            },
+            {
+              "В": "Both always exist, and the Shapley value always lies inside the core."
+            },
+            {
+              "Г": "Both can be empty, but only in games with more than three players."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What would applying the Shapley value to credit individual agents in an LLM multi-agent system require?",
+          "options": [
+            {
+              "А": "Measuring only the full team, then splitting its score equally between agents."
+            },
+            {
+              "Б": "Measuring system performance for many coalitions of agents, not only the full team."
+            },
+            {
+              "В": "Measuring each agent alone on the task, with no other agent taking part at all."
+            },
+            {
+              "Г": "Measuring which agent spoke last, since it determines the final team answer."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What does the Condorcet paradox show?",
+          "options": [
+            {
+              "А": "Plurality voting always elects the candidate who loses every pairwise majority contest."
+            },
+            {
+              "Б": "Pairwise majority preferences are transitive only when every voter is indifferent."
+            },
+            {
+              "В": "Majority voting is manipulable whenever there are exactly two candidates."
+            },
+            {
+              "Г": "Pairwise majority preferences can be cyclic even when every voter's ranking is transitive."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What is a Condorcet winner?",
+          "options": [
+            {
+              "А": "A candidate who beats every other candidate in pairwise majority contests."
+            },
+            {
+              "Б": "A candidate with the highest total of rank-based points across ballots."
+            },
+            {
+              "В": "A candidate ranked first by a strict majority of all voters' ballots."
+            },
+            {
+              "Г": "A candidate ranked first by more voters than any other single candidate."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does the Borda count choose a winner?",
+          "options": [
+            {
+              "А": "It selects the candidate who wins every pairwise majority comparison."
+            },
+            {
+              "Б": "It counts only first-place votes and selects the candidate with the most of them."
+            },
+            {
+              "В": "It eliminates the candidate with fewest first-place votes until one has a majority."
+            },
+            {
+              "Г": "It awards points by rank position on each ballot and sums them across ballots."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What does Arrow's impossibility theorem state?",
+          "options": [
+            {
+              "А": "With three or more alternatives, majority voting always produces a cycle among the alternatives."
+            },
+            {
+              "Б": "With three or more alternatives, every onto and non-dictatorial voting rule can be manipulated."
+            },
+            {
+              "В": "With three or more alternatives, no social welfare function meets Pareto efficiency, IIA and non-dictatorship."
+            },
+            {
+              "Г": "With two or more alternatives, no social welfare function meets Pareto efficiency, IIA and non-dictatorship."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What does the Gibbard–Satterthwaite theorem state?",
+          "options": [
+            {
+              "А": "With three or more candidates, no rule satisfies Pareto efficiency and IIA together."
+            },
+            {
+              "Б": "With three or more candidates, every onto, non-dictatorial voting rule is manipulable."
+            },
+            {
+              "В": "With two candidates, every voting rule is manipulable unless it is a dictatorship."
+            },
+            {
+              "Г": "With any number of candidates, plurality voting is the only strategy-proof rule."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In epistemic logic, what is common knowledge of a fact φ?",
+          "options": [
+            {
+              "А": "Everyone knows φ, everyone knows that everyone knows φ, and so on to every depth."
+            },
+            {
+              "Б": "φ would be known if the agents pooled everything that each of them individually knows."
+            },
+            {
+              "В": "Everyone in the group knows φ, without any requirement about what they know of others."
+            },
+            {
+              "Г": "At least one agent in the group knows φ and can announce it to all of the others."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "In the muddy children puzzle, why does the father's announcement that at least one child is muddy change the outcome?",
+          "options": [
+            {
+              "А": "It reveals to each child how many of the children in the group are muddy."
+            },
+            {
+              "Б": "It lets each child see their own forehead reflected in the other children's faces."
+            },
+            {
+              "В": "It tells each child for the first time that some child in the group is muddy."
+            },
+            {
+              "Г": "It makes the fact common knowledge, although every child already knew it to be true."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What is distributed knowledge in a group of agents?",
+          "options": [
+            {
+              "А": "What at least one agent knows and has already broadcast to the rest of the group."
+            },
+            {
+              "Б": "What the group would know if the agents combined all of their individual knowledge."
+            },
+            {
+              "В": "What every agent in the group knows individually, regardless of others' knowledge."
+            },
+            {
+              "Г": "What every agent knows, and every agent knows that every agent knows, without end."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "How does the standard logic of knowledge (S5) differ from the standard logic of belief (KD45)?",
+          "options": [
+            {
+              "А": "Belief must be closed under logical consequence, while knowledge need not be closed."
+            },
+            {
+              "Б": "Belief satisfies the truth axiom, so believed facts are true, while knowledge need only be consistent."
+            },
+            {
+              "В": "Knowledge satisfies the truth axiom, so known facts are true, while belief need only be consistent."
+            },
+            {
+              "Г": "Knowledge lacks positive introspection, while belief includes both kinds of introspection."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What is a distributed constraint satisfaction problem?",
+          "options": [
+            {
+              "А": "A CSP whose constraints are all unary, so each agent can solve its part independently."
+            },
+            {
+              "Б": "A CSP in which agents compete to maximize their own utility from the chosen assignment."
+            },
+            {
+              "В": "A CSP solved by one central agent that receives all variables and constraints from others."
+            },
+            {
+              "Г": "A CSP whose variables and constraints are split among agents, each setting its own."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In asynchronous backtracking, what does an agent send when it finds no value consistent with its higher-priority neighbors?",
+          "options": [
+            {
+              "А": "A restart message broadcast to all agents, asking them to reset every variable."
+            },
+            {
+              "Б": "A nogood message to a higher-priority agent, recording the conflicting assignment."
+            },
+            {
+              "В": "An ok? message to lower-priority agents, announcing a new value it has chosen."
+            },
+            {
+              "Г": "A request to a central coordinator, asking it to choose the agent's value instead."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What characterizes 'cheap talk' in game theory?",
+          "options": [
+            {
+              "А": "Messages that are costless, non-binding and unverifiable, sent before play."
+            },
+            {
+              "Б": "Messages whose cost to the sender is high enough to signal the sender's type."
+            },
+            {
+              "В": "Messages that bind the sender to an action and are enforced by a third party."
+            },
+            {
+              "Г": "Messages that are verifiable by the receiver before the game is played."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What is the core idea of speech-act theory as used for agent communication?",
+          "options": [
+            {
+              "А": "Utterances are truth-valued statements, judged only by whether they are true or false."
+            },
+            {
+              "Б": "Utterances are costless signals that never affect the beliefs of the receiving agent."
+            },
+            {
+              "В": "Utterances are actions, such as informing, requesting or promising, not mere statements."
+            },
+            {
+              "Г": "Utterances are encoded messages whose meaning depends only on the network protocol."
+            }
+          ],
+          "answer": "В"
+        }
+      ]
+    },
+    {
+      "id": "llm_agents",
+      "name": "LLM agents: principles and practice",
+      "questions": [
+        {
+          "question": "In Lilian Weng's 'LLM Powered Autonomous Agents', which three components complement the LLM 'brain'?",
+          "options": [
+            {
+              "А": "Planning, memory and tool use."
+            },
+            {
+              "Б": "Perception, reasoning and action."
+            },
+            {
+              "В": "Interface, profiling and communication."
+            },
+            {
+              "Г": "Profiling, memory and action."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "In Weng's mapping of human memory onto agents, what does short-term memory correspond to?",
+          "options": [
+            {
+              "А": "Embedding representations learned for raw sensory inputs."
+            },
+            {
+              "Б": "In-context learning, limited by the model's context window."
+            },
+            {
+              "В": "Weights updated by fine-tuning the model on new experience."
+            },
+            {
+              "Г": "An external vector store accessed through fast retrieval."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "How does LLM+P, as described by Weng, handle long-horizon planning?",
+          "options": [
+            {
+              "А": "The LLM explores a tree of candidate thoughts, scoring each state by majority vote."
+            },
+            {
+              "Б": "The LLM interleaves thoughts and actions, observing results after each tool call."
+            },
+            {
+              "В": "The LLM translates the problem into PDDL and a classical planner produces the plan."
+            },
+            {
+              "Г": "The LLM reflects on failed trials and stores up to three reflections in memory."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In Reflexion, as described by Weng, how is 'hallucination' detected by the heuristic?",
+          "options": [
+            {
+              "А": "As a trajectory that takes too long without reaching a successful outcome."
+            },
+            {
+              "Б": "As a reflection that disagrees with the two-shot examples in the prompt."
+            },
+            {
+              "В": "As an action whose result contradicts the facts stored in long-term memory."
+            },
+            {
+              "Г": "As a run of consecutive identical actions that lead to the same observation."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Which approximate nearest-neighbor method does Weng describe as searching hierarchical small-world graphs from the top layer down?",
+          "options": [
+            {
+              "А": "LSH."
+            },
+            {
+              "Б": "HNSW."
+            },
+            {
+              "В": "ANNOY."
+            },
+            {
+              "Г": "ScaNN."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What lesson does Weng draw from the ChemCrow evaluation?",
+          "options": [
+            {
+              "А": "Both LLM judges and experts found ChemCrow better, showing LLM judges are reliable."
+            },
+            {
+              "Б": "Both LLM judges and experts found that GPT-4 outperformed ChemCrow by a large margin."
+            },
+            {
+              "В": "LLM judges rated ChemCrow and GPT-4 about equal, while experts found ChemCrow far better."
+            },
+            {
+              "Г": "Experts rated ChemCrow and GPT-4 about equal, while LLM judges found ChemCrow far better."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which challenge does Weng name about the reliability of the natural-language interface?",
+          "options": [
+            {
+              "А": "Vector stores are as powerful as full attention, so context length no longer limits agents."
+            },
+            {
+              "Б": "Tool APIs return natural language, so the agent cannot use their results reliably."
+            },
+            {
+              "В": "Agents readily adjust their plans after unexpected errors, unlike humans in practice."
+            },
+            {
+              "Г": "Outputs can have formatting errors or refuse instructions, so demo code mostly parses outputs."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "How does Anthropic's 'Building effective agents' distinguish workflows from agents?",
+          "options": [
+            {
+              "А": "Workflows follow predefined code paths; agents dynamically direct their own process and tools."
+            },
+            {
+              "Б": "Agents follow predefined code paths; workflows dynamically direct their own process and tools."
+            },
+            {
+              "В": "Workflows cannot use tools or retrieval; agents are LLMs augmented with tools and memory."
+            },
+            {
+              "Г": "Workflows make a single LLM call; agents make several LLM calls connected in a chain."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "According to Anthropic, what distinguishes the orchestrator-workers pattern from parallelization?",
+          "options": [
+            {
+              "А": "The orchestrator decides the subtasks for each input instead of having them predefined."
+            },
+            {
+              "Б": "The orchestrator classifies the input and passes it to one specialized follow-up prompt."
+            },
+            {
+              "В": "The orchestrator runs the same task several times and takes a vote over the outputs."
+            },
+            {
+              "Г": "The orchestrator evaluates a draft and asks a generator to revise it in a loop."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "When does Anthropic say the evaluator-optimizer workflow is a good fit?",
+          "options": [
+            {
+              "А": "When the number of steps cannot be predicted and must be chosen by the model."
+            },
+            {
+              "Б": "When inputs fall into distinct categories that are better handled separately."
+            },
+            {
+              "В": "When subtasks are independent and can be run in parallel to save on latency."
+            },
+            {
+              "Г": "When evaluation criteria are clear and iterative refinement adds clear value."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In Anthropic's parallelization pattern, what is 'voting'?",
+          "options": [
+            {
+              "А": "Splitting a task into independent subtasks that run at the same time."
+            },
+            {
+              "Б": "Running the same task several times to obtain diverse outputs to compare."
+            },
+            {
+              "В": "Letting an orchestrator choose which worker's answer to keep."
+            },
+            {
+              "Г": "Having a guardrail model screen inputs while another model answers."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Which tool change does Anthropic give as an example of 'poka-yoke' tool design for its SWE-bench agent?",
+          "options": [
+            {
+              "А": "Requiring diffs with chunk line counts so edits could be applied precisely."
+            },
+            {
+              "Б": "Requiring code to be escaped inside JSON so the parser would never fail."
+            },
+            {
+              "В": "Requiring absolute file paths after the model misused relative paths."
+            },
+            {
+              "Г": "Requiring the model to count file lines before it was allowed to edit them."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What does Anthropic advise about agent frameworks?",
+          "options": [
+            {
+              "А": "They can obscure the underlying prompts and responses, so start with LLM APIs directly."
+            },
+            {
+              "Б": "They are required for multi-step agents, so pick one before writing any prompts."
+            },
+            {
+              "В": "They remove the need to test agents in sandboxes, because they validate actions."
+            },
+            {
+              "Г": "They make tool design unnecessary, because they generate tool descriptions automatically."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Which three core principles does Anthropic give for building agents?",
+          "options": [
+            {
+              "А": "Autonomy, parallelism across subagents, and a framework that hides low-level prompt details."
+            },
+            {
+              "Б": "Simplicity, transparency about planning steps, and a carefully crafted agent-computer interface."
+            },
+            {
+              "В": "Transparency, multi-agent decomposition, and a separate model for every subtask."
+            },
+            {
+              "Г": "Simplicity, autonomy over tool selection, and evaluation by an LLM judge at every step."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In Anthropic's multi-agent research system post, how much of the BrowseComp performance variance did token usage alone explain?",
+          "options": [
+            {
+              "А": "About 95%, with tool-call count and model choice adding almost nothing."
+            },
+            {
+              "Б": "About 50%, with model choice explaining most of the remaining variance."
+            },
+            {
+              "В": "About 80%, with tool-call count and model choice explaining the rest."
+            },
+            {
+              "Г": "About 20%, with the number of subagents explaining most of the variance."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "According to Anthropic's multi-agent research post, roughly how many tokens do agents and multi-agent systems use compared with chat?",
+          "options": [
+            {
+              "А": "About 2 times as many for agents and about 4 times as many for multi-agent systems."
+            },
+            {
+              "Б": "About 15 times as many for agents and about 4 times as many for multi-agent systems."
+            },
+            {
+              "В": "About the same for agents and about 4 times as many for multi-agent systems."
+            },
+            {
+              "Г": "About 4 times as many for agents and about 15 times as many for multi-agent systems."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "How does Anthropic's research system scale effort for a simple fact-finding query?",
+          "options": [
+            {
+              "А": "Fifty subagents searching the web in parallel."
+            },
+            {
+              "Б": "Two to four subagents with 10 to 15 calls each."
+            },
+            {
+              "В": "More than ten subagents with divided duties."
+            },
+            {
+              "Г": "One agent making about 3 to 10 tool calls."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What does Anthropic's multi-agent research post recommend when starting to evaluate agents?",
+          "options": [
+            {
+              "А": "Wait until hundreds of test cases exist, because small samples hide real effects."
+            },
+            {
+              "Б": "Use fixed-path evals that check each step against a single correct trajectory."
+            },
+            {
+              "В": "Start with about 20 queries, because large effect sizes are visible in small samples."
+            },
+            {
+              "Г": "Rely only on human graders, because LLM judges disagree with people too often."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which LLM-as-judge setup did Anthropic find most consistent and best aligned with human judgments?",
+          "options": [
+            {
+              "А": "Separate prompts for each rubric criterion, averaged at the end."
+            },
+            {
+              "Б": "A single prompt producing a 0.0–1.0 score and a pass/fail grade."
+            },
+            {
+              "В": "Pairwise comparisons between two reports, tallied with Elo ratings."
+            },
+            {
+              "Г": "Several judges debating the score until they reach a consensus."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What did human evaluation catch in Anthropic's research agents that automated evaluation missed?",
+          "options": [
+            {
+              "А": "Agents preferred SEO-optimized content farms over authoritative sources."
+            },
+            {
+              "Б": "Agents cited sources that did not exist anywhere on the web at all."
+            },
+            {
+              "В": "Agents refused to search for any information about people or places."
+            },
+            {
+              "Г": "Agents copied whole pages into the report instead of summarizing them."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "For which domains does Anthropic say multi-agent systems are not a good fit?",
+          "options": [
+            {
+              "А": "Domains with heavy parallelism, where information exceeds a single context window."
+            },
+            {
+              "Б": "Domains where all agents need the same context or have many inter-agent dependencies."
+            },
+            {
+              "В": "Domains with breadth-first research questions that split into independent directions."
+            },
+            {
+              "Г": "Domains with many complex tools, where specialized subagents can each own a tool."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What bottleneck does Anthropic attribute to synchronous execution in its research system?",
+          "options": [
+            {
+              "А": "Subagents wait for each other's results, so the lead must poll them continuously."
+            },
+            {
+              "Б": "The lead cannot spawn more subagents once the first set has started running."
+            },
+            {
+              "В": "Subagents share one context window, so they overwrite each other's findings."
+            },
+            {
+              "Г": "The lead waits for each set of subagents, which cannot coordinate with each other."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Which two principles does Cognition's 'Don't Build Multi-Agents' put forward?",
+          "options": [
+            {
+              "А": "Split work into parallel subagents, and reconcile their results with a final merging agent."
+            },
+            {
+              "Б": "Keep each agent's context isolated, and pass lightweight references between agents."
+            },
+            {
+              "В": "Share full agent traces, not just messages, and see that actions carry implicit decisions."
+            },
+            {
+              "Г": "Share only the original task with subagents, and let each agent decide its own conventions."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What went wrong in Cognition's Flappy Bird example?",
+          "options": [
+            {
+              "А": "Subagents acted on conflicting unstated assumptions, so their parts did not fit."
+            },
+            {
+              "Б": "Subagents shared too much context, so both of them built the same background."
+            },
+            {
+              "В": "The bird subagent finished first and overwrote the background subagent's work."
+            },
+            {
+              "Г": "The final agent refused to merge the parts because the task was too vague."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Which architecture does Cognition recommend for most agents?",
+          "options": [
+            {
+              "А": "A single-threaded linear agent, compressing its history for very long tasks."
+            },
+            {
+              "Б": "A group chat in which agents debate until they reach a shared decision."
+            },
+            {
+              "В": "A lead agent with parallel subagents, each given only the original task text."
+            },
+            {
+              "Г": "A pipeline of specialized agents that pass written documents along in order."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does Cognition describe Claude Code's subagents as of June 2025?",
+          "options": [
+            {
+              "А": "They share the main agent's full context and can edit any file the main agent edits."
+            },
+            {
+              "Б": "They write code in parallel with the main agent and merge their changes at the end."
+            },
+            {
+              "В": "They debate each other to choose the best patch before the main agent applies it."
+            },
+            {
+              "Г": "They answer questions rather than write code, and never run alongside the main agent."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "How does Cognition define 'context engineering'?",
+          "options": [
+            {
+              "А": "The splitting of a large task into subagents, each with a separate context."
+            },
+            {
+              "Б": "The dynamic, automated form of prompt engineering; the top job in agents."
+            },
+            {
+              "В": "The fine-tuning of a small model to compress long conversation histories."
+            },
+            {
+              "Г": "The manual writing of a single system prompt before any agent run is started."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In the Hugging Face Agents Course, how do smolagents' CodeAgents differ from ToolCallingAgents?",
+          "options": [
+            {
+              "А": "CodeAgents follow a fixed workflow; ToolCallingAgents follow the ReAct loop instead."
+            },
+            {
+              "Б": "CodeAgents emit JSON tool calls; ToolCallingAgents write their actions as Python code."
+            },
+            {
+              "В": "CodeAgents write their actions as Python code; ToolCallingAgents emit JSON tool calls."
+            },
+            {
+              "Г": "CodeAgents can only generate code; ToolCallingAgents are the only ones that use tools."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which advantage of code actions does the Hugging Face Agents Course give?",
+          "options": [
+            {
+              "А": "They compose, handle complex objects directly and need fewer actions."
+            },
+            {
+              "Б": "They need no tool descriptions, because the model reads the tool source code."
+            },
+            {
+              "В": "They avoid running any code, which removes the need for sandboxed execution."
+            },
+            {
+              "Г": "They match the JSON tool-call format that providers such as OpenAI use natively."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "According to the Hugging Face Agents Course, what must a tool's interface description give the LLM?",
+          "options": [
+            {
+              "А": "Its name, a description, its runtime cost, and a list of other tools it calls."
+            },
+            {
+              "Б": "Its name, its output type, the model it was trained with, and its version."
+            },
+            {
+              "В": "Its name, a description, its input types with descriptions, and its output type."
+            },
+            {
+              "Г": "Its name, its full source code, its test suite, and the agent that owns it."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In LangGraph, as taught in the Hugging Face Agents Course, what are nodes?",
+          "options": [
+            {
+              "А": "Connections between functions that are chosen either directly or conditionally."
+            },
+            {
+              "Б": "Python functions that take the state as input and return updates to the state."
+            },
+            {
+              "В": "Containers that hold the whole workflow and are compiled before being invoked."
+            },
+            {
+              "Г": "User-defined typed dictionaries that hold all data needed for routing decisions."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What does Unit 2 of the Hugging Face Agents Course say about whether a framework is needed?",
+          "options": [
+            {
+              "А": "Always: even a fixed chain of prompts needs a framework to manage parsing and retries."
+            },
+            {
+              "Б": "Never: frameworks add abstractions that make every agent harder to understand."
+            },
+            {
+              "В": "Only for single agents: multi-agent systems are simpler to write without them."
+            },
+            {
+              "Г": "Not always: fixed workflows can be plain code; frameworks help with tools or many agents."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In DeepLearning.AI's 'AI Agentic Design Patterns with AutoGen', how is the reflection pattern implemented?",
+          "options": [
+            {
+              "А": "With nested chats, in which reviewer agents are nested inside a critic agent."
+            },
+            {
+              "Б": "With a custom group chat in which a planning agent decides the next steps."
+            },
+            {
+              "В": "With sequential chats that pass a customer's details between several agents."
+            },
+            {
+              "Г": "With agents that call a tool to check that each chess move is legal."
+            }
+          ],
+          "answer": "А"
+        }
+      ]
+    },
+    {
+      "id": "llm_mas_literature",
+      "name": "LLM MAS literature",
+      "questions": [
+        {
+          "question": "Which four modules make up the unified agent framework in Wang et al.'s survey of LLM-based autonomous agents?",
+          "options": [
+            {
+              "А": "Brain, perception, memory and action."
+            },
+            {
+              "Б": "Interface, profiling, communication and capabilities."
+            },
+            {
+              "В": "Profiling, memory, planning and action."
+            },
+            {
+              "Г": "Planning, memory, tool use and reflection."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In Wang et al.'s survey, how does a unified memory structure differ from a hybrid one?",
+          "options": [
+            {
+              "А": "Unified memory stores embeddings; hybrid stores natural language and databases together."
+            },
+            {
+              "Б": "Unified memory has only short-term memory; hybrid combines short- and long-term memory."
+            },
+            {
+              "В": "Unified memory is shared by all agents; hybrid memory is private to each agent."
+            },
+            {
+              "Г": "Unified memory has only long-term memory; hybrid combines short- and long-term memory."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In Wang et al.'s survey, which planning method is an example of multi-path reasoning without feedback?",
+          "options": [
+            {
+              "А": "Tree of Thoughts."
+            },
+            {
+              "Б": "Zero-shot CoT."
+            },
+            {
+              "В": "ReAct."
+            },
+            {
+              "Г": "Reflexion."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Which methods for creating agent profiles does Wang et al.'s survey distinguish?",
+          "options": [
+            {
+              "А": "Prompt engineering, fine-tuning, and mechanism engineering."
+            },
+            {
+              "Б": "Homogeneous, heterogeneous, and dynamically generated."
+            },
+            {
+              "В": "Pre-defined, model-generated, and data-derived."
+            },
+            {
+              "Г": "Handcrafting, LLM generation, and dataset alignment."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Which three components form the agent framework in Xi et al.'s survey 'The rise and potential of LLM-based agents'?",
+          "options": [
+            {
+              "А": "Interface, profiling and capabilities."
+            },
+            {
+              "Б": "Planning, memory and tool use."
+            },
+            {
+              "В": "Profiling, planning and action."
+            },
+            {
+              "Г": "Brain, perception and action."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In Xi et al.'s survey, what are the two forms of cooperative interaction among multiple agents?",
+          "options": [
+            {
+              "А": "Disordered cooperation and ordered cooperation."
+            },
+            {
+              "Б": "Instructor-executor and equal partnership."
+            },
+            {
+              "В": "Centralized cooperation and decentralized cooperation."
+            },
+            {
+              "Г": "Cooperative debate and competitive debate."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Which paradigms of human-agent interaction does Xi et al.'s survey distinguish?",
+          "options": [
+            {
+              "А": "Centralized and decentralized execution."
+            },
+            {
+              "Б": "Disordered and ordered cooperation."
+            },
+            {
+              "В": "Instructor-executor and equal partnership."
+            },
+            {
+              "Г": "Cooperative, debate and competitive."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Into which four aspects does Guo et al.'s survey of LLM-based multi-agent systems dissect such systems?",
+          "options": [
+            {
+              "А": "Brain, perception, action and society."
+            },
+            {
+              "Б": "Interface, profiling, communication and capabilities."
+            },
+            {
+              "В": "Profiling, memory, planning and action."
+            },
+            {
+              "Г": "Objective, memory, perception, action and rethink."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Which communication paradigms does Guo et al.'s survey identify?",
+          "options": [
+            {
+              "А": "Pre-defined, model-generated and data-derived."
+            },
+            {
+              "Б": "Cooperative, debate and competitive."
+            },
+            {
+              "В": "Sandbox, physical and none."
+            },
+            {
+              "Г": "Layered, centralized and decentralized."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In Guo et al.'s survey, which communication structure is MetaGPT given as an example of?",
+          "options": [
+            {
+              "А": "A shared message pool."
+            },
+            {
+              "Б": "A layered structure."
+            },
+            {
+              "В": "A decentralized structure."
+            },
+            {
+              "Г": "A centralized structure."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does He, Treude and Lo's review of LLM multi-agent systems for software engineering model an LLM-based agent?",
+          "options": [
+            {
+              "А": "As a tuple of interface, profile, communication and capability."
+            },
+            {
+              "Б": "As a tuple of brain, perception, action, society and evolution."
+            },
+            {
+              "В": "As a tuple of profile, memory, planning, action and environment."
+            },
+            {
+              "Г": "As a tuple of LLM, objective, memory, perception, action and rethink."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In He, Treude and Lo's review, which process model do ChatDev and MetaGPT follow for end-to-end development?",
+          "options": [
+            {
+              "А": "Dynamic."
+            },
+            {
+              "Б": "Experience-based."
+            },
+            {
+              "В": "Waterfall."
+            },
+            {
+              "Г": "Agile."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What happened in He, Treude and Lo's case study of ChatDev building Tetris?",
+          "options": [
+            {
+              "А": "It failed on all ten attempts because the code never executed."
+            },
+            {
+              "Б": "It succeeded on the second attempt with every feature implemented."
+            },
+            {
+              "В": "It succeeded on the first attempt but cost over a dollar to run."
+            },
+            {
+              "Г": "It succeeded only on the tenth attempt and still lacked row removal."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In Park et al.'s Generative Agents, how is a memory's retrieval score computed?",
+          "options": [
+            {
+              "А": "As a weighted sum of its recency, importance and relevance."
+            },
+            {
+              "Б": "As the cosine similarity between its embedding and the query."
+            },
+            {
+              "В": "As an LLM rating of how surprising the memory is on a 1–10 scale."
+            },
+            {
+              "Г": "As the number of times it has been cited by other reflections."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "When do Generative Agents generate reflections?",
+          "options": [
+            {
+              "А": "Whenever another agent starts a conversation with the agent."
+            },
+            {
+              "Б": "When the summed importance of recent events exceeds a threshold."
+            },
+            {
+              "В": "At a fixed time each game day, after the agent's plan is finished."
+            },
+            {
+              "Г": "Whenever retrieval returns no memory relevant to the current query."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "How do Generative Agents plan their day?",
+          "options": [
+            {
+              "А": "Reactively, choosing each action only after observing the previous result."
+            },
+            {
+              "Б": "Bottom-up, assembling 5–15 minute actions into hour chunks and a day plan."
+            },
+            {
+              "В": "Top-down, from a broad day plan to hour chunks and then 5–15 minute actions."
+            },
+            {
+              "Г": "Centrally, with one planner agent assigning schedules to all 25 agents."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What did the Generative Agents ablation study find?",
+          "options": [
+            {
+              "А": "All conditions were rated equally believable, since the same LLM was used throughout."
+            },
+            {
+              "Б": "Removing reflection improved believability, because reflections added hallucinations."
+            },
+            {
+              "В": "Crowdworker-written responses were rated more believable than the full architecture."
+            },
+            {
+              "Г": "The full architecture was rated most believable, and removing components lowered ratings."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In AutoGen, what is the role of the UserProxyAgent?",
+          "options": [
+            {
+              "А": "It is backed by an LLM and writes code for the other agents."
+            },
+            {
+              "Б": "It stands in for a human and can execute code or function calls."
+            },
+            {
+              "В": "It selects the next speaker in a group chat and broadcasts replies."
+            },
+            {
+              "Г": "It retrieves documents and updates the context for other agents."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In AutoGen, what does the GroupChatManager do?",
+          "options": [
+            {
+              "А": "It selects the next speaker, collects its response and broadcasts it."
+            },
+            {
+              "Б": "It summarizes the conversation and ends it when the task is complete."
+            },
+            {
+              "В": "It executes code from the assistant and returns the results to it."
+            },
+            {
+              "Г": "It checks each reply for safety and blocks unsafe code from running."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How do MetaGPT's agents communicate?",
+          "options": [
+            {
+              "А": "They debate in rounds and settle every decision by a majority vote among all agents."
+            },
+            {
+              "Б": "They pass full conversation histories down a linear chain from one agent to the next."
+            },
+            {
+              "В": "They publish structured documents and diagrams to a shared message pool and subscribe by role."
+            },
+            {
+              "Г": "They exchange free-form chat messages in pairs of an instructor agent and an assistant agent."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What does MetaGPT's abstract name as the cause of failures in prior systems that naively chain LLMs?",
+          "options": [
+            {
+              "А": "Infinite message loops."
+            },
+            {
+              "Б": "Context window overflow."
+            },
+            {
+              "В": "Role flipping between agents."
+            },
+            {
+              "Г": "Cascading hallucinations."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "How does MetaGPT use executable feedback?",
+          "options": [
+            {
+              "А": "The Architect runs the code and replaces the Engineer when it fails twice."
+            },
+            {
+              "Б": "The Product Manager reviews the code and approves it before it is executed."
+            },
+            {
+              "В": "The Engineer writes and runs unit tests and retries the code up to three times."
+            },
+            {
+              "Г": "The QA Engineer rewrites the whole design whenever any single test fails."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which setup does CAMEL's role-playing framework use?",
+          "options": [
+            {
+              "А": "Five agents in a software company, each following a standard operating procedure."
+            },
+            {
+              "Б": "Two agents, an AI user giving instructions and an AI assistant giving solutions."
+            },
+            {
+              "В": "Two agents debating opposite positions, with a judge agent choosing a winner."
+            },
+            {
+              "Г": "Many agents in a group chat, with a manager choosing who speaks next."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Which failure modes did the CAMEL authors observe in role-playing?",
+          "options": [
+            {
+              "А": "Role flipping, repeated instructions, flake replies and infinite loops."
+            },
+            {
+              "Б": "Cascading hallucinations, missing tests, and inconsistent documents."
+            },
+            {
+              "В": "Position bias, verbosity bias, and self-enhancement bias."
+            },
+            {
+              "Г": "Step repetition, premature termination, and incorrect verification."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What is 'communicative dehallucination' in ChatDev?",
+          "options": [
+            {
+              "А": "The assistant asks for specific details before giving its answer."
+            },
+            {
+              "Б": "The reviewer reruns the code to check for hallucinated imports."
+            },
+            {
+              "В": "Each agent's answer is verified against a retrieved document."
+            },
+            {
+              "Г": "The CEO agent overrules any answer that contradicts the task."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How is ChatDev's Quality metric computed?",
+          "options": [
+            {
+              "А": "As the share of generated programs that run without errors."
+            },
+            {
+              "Б": "As the cosine similarity between the code and the task text."
+            },
+            {
+              "В": "As the average of completeness, executability and consistency."
+            },
+            {
+              "Г": "As the product of completeness, executability and consistency."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What did ChatDev's ablation study find?",
+          "options": [
+            {
+              "А": "Removing the testing phase had no measurable effect on any of the metrics."
+            },
+            {
+              "Б": "Removing roles improved consistency, because agents copied the task text."
+            },
+            {
+              "В": "Removing the agents' roles lowered both executability and quality the most."
+            },
+            {
+              "Г": "Removing communicative dehallucination raised quality but lowered executability."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which limitation do the ChatDev authors state?",
+          "options": [
+            {
+              "А": "It cannot produce software in any language other than Python."
+            },
+            {
+              "Б": "It suits prototypes more than complex real-world applications."
+            },
+            {
+              "В": "It needs human approval at the end of every development phase."
+            },
+            {
+              "Г": "It requires fine-tuning a separate model for each agent role."
+            }
+          ],
+          "answer": "Б"
+        }
+      ]
+    },
+    {
+      "id": "llm_evaluation",
+      "name": "Evaluating LLM responses",
+      "questions": [
+        {
+          "question": "Around which three questions is Chang et al.'s 'A Survey on Evaluation of Large Language Models' organized?",
+          "options": [
+            {
+              "А": "What to evaluate, who evaluates and how much to evaluate."
+            },
+            {
+              "Б": "What to evaluate, where to evaluate and how to evaluate."
+            },
+            {
+              "В": "Who evaluates, when to evaluate and why to evaluate."
+            },
+            {
+              "Г": "Which models, which benchmarks and which human raters."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Which metric categories does HELM measure?",
+          "options": [
+            {
+              "А": "Accuracy, latency, cost, robustness, safety and user preference."
+            },
+            {
+              "Б": "Accuracy, fluency, coherence, relevance, consistency, factuality and safety."
+            },
+            {
+              "В": "Accuracy, calibration, robustness, fairness, bias, toxicity and efficiency."
+            },
+            {
+              "Г": "Helpfulness, honesty, harmlessness, calibration and efficiency."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which principle distinguishes HELM from benchmarks that report a single score?",
+          "options": [
+            {
+              "А": "Measuring many metrics for each scenario instead of accuracy alone."
+            },
+            {
+              "Б": "Measuring only open models so that every result is reproducible."
+            },
+            {
+              "В": "Measuring only human preference instead of automatic metrics."
+            },
+            {
+              "Г": "Measuring a single accuracy score over many more scenarios."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What is MT-Bench?",
+          "options": [
+            {
+              "А": "Anonymous pairwise battles between chatbots, voted on by users."
+            },
+            {
+              "Б": "80 single-turn questions in 8 categories, judged by crowdworkers."
+            },
+            {
+              "В": "16 scenarios across 6 tasks, scored on 7 metric categories."
+            },
+            {
+              "Г": "80 multi-turn questions in 8 categories, judged by a strong LLM."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In 'Judging LLM-as-a-Judge', for which kind of question is reference-guided grading introduced?",
+          "options": [
+            {
+              "А": "Coding questions, where judges must run the code before giving a verdict."
+            },
+            {
+              "Б": "Math and reasoning questions, which judges often misgrade without a reference."
+            },
+            {
+              "В": "Second-turn questions, where judges cannot see the first turn of the dialogue."
+            },
+            {
+              "Г": "Roleplay and writing questions, where judges disagree most with human raters."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What did the 'repetitive list' attack in 'Judging LLM-as-a-Judge' show about verbosity bias?",
+          "options": [
+            {
+              "А": "All three judges resisted it, showing that verbosity bias is negligible."
+            },
+            {
+              "Б": "GPT-4 fell for it almost always, while GPT-3.5 and Claude-v1 mostly resisted it."
+            },
+            {
+              "В": "GPT-4 resisted it far better than GPT-3.5 and Claude-v1, which usually fell for it."
+            },
+            {
+              "Г": "All three judges fell for it equally, showing verbosity bias is universal."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What did 'Judging LLM-as-a-Judge' find about agreement between GPT-4 and humans?",
+          "options": [
+            {
+              "А": "GPT-4 agreed with humans only on first turns, not on second turns."
+            },
+            {
+              "Б": "GPT-4 agreed with humans far less often than humans agreed with each other."
+            },
+            {
+              "В": "GPT-4 agreed with humans only when it judged its own answers."
+            },
+            {
+              "Г": "GPT-4 agreed with humans about as often as humans agreed with each other."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Which mitigation of position bias does 'Judging LLM-as-a-Judge' propose?",
+          "options": [
+            {
+              "А": "Swap the two answers and count a win only if it holds in both orders."
+            },
+            {
+              "Б": "Use only judges whose own answers are absent from the comparison."
+            },
+            {
+              "В": "Ask the judge to rate each answer alone instead of comparing the two."
+            },
+            {
+              "Г": "Present the longer answer first so that position offsets verbosity bias."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does Chatbot Arena compute its leaderboard scores?",
+          "options": [
+            {
+              "А": "By fitting Bradley-Terry coefficients, which replaced the Elo scores it used earlier."
+            },
+            {
+              "Б": "By computing Elo ratings online, which replaced the Bradley-Terry fit it used earlier."
+            },
+            {
+              "В": "By counting each model's raw win rate over all battles it has taken part in."
+            },
+            {
+              "Г": "By averaging GPT-4 judge scores on MT-Bench for every model on the leaderboard."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does Chatbot Arena's active sampling choose which model pair to show next?",
+          "options": [
+            {
+              "А": "By pairing the two models with the closest current scores on the leaderboard."
+            },
+            {
+              "Б": "By pairing each new model with the current leader until it wins a battle."
+            },
+            {
+              "В": "In proportion to how much the pair would shrink the confidence intervals."
+            },
+            {
+              "Г": "Uniformly at random, so every pair of models is shown equally often."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which limitation do the Chatbot Arena authors acknowledge?",
+          "options": [
+            {
+              "А": "Votes come from expert graduate students, so they cost too much to collect at scale."
+            },
+            {
+              "Б": "Users skew toward LLM enthusiasts, and votes measure helpfulness rather than safety."
+            },
+            {
+              "В": "Battles are not anonymous, so users know which model wrote each response."
+            },
+            {
+              "Г": "Only English prompts are accepted, so multilingual ability is not measured."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "How does G-Eval turn an LLM's rating into a final score?",
+          "options": [
+            {
+              "А": "It computes the log-likelihood of the text conditioned on the aspect."
+            },
+            {
+              "Б": "It takes the single most probable integer score that the LLM generates."
+            },
+            {
+              "В": "It averages the scores of several LLMs that debate before rating the text."
+            },
+            {
+              "Г": "It weights each possible score by its output-token probability and sums them."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Which problems with direct scoring motivated G-Eval's probability weighting?",
+          "options": [
+            {
+              "А": "Scores drift between runs, and the judge refuses to rate some texts."
+            },
+            {
+              "Б": "Scores favor longer texts, and the judge prefers its own outputs."
+            },
+            {
+              "В": "One score tends to dominate, and integer outputs cause many ties."
+            },
+            {
+              "Г": "Scores ignore the source document, and the judge skips the steps."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What caution does the G-Eval paper raise about LLM-based evaluators?",
+          "options": [
+            {
+              "А": "G-Eval-4 preferred GPT-3.5 summaries to human ones that human judges preferred."
+            },
+            {
+              "Б": "G-Eval-4 could not score summaries without a human reference to compare."
+            },
+            {
+              "В": "G-Eval-4 gave identical scores to all summaries regardless of their quality."
+            },
+            {
+              "Г": "G-Eval-4 preferred human summaries to GPT-3.5 ones that human judges preferred."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How does GPTScore evaluate a generated text?",
+          "options": [
+            {
+              "А": "By the consistency of the text with several other samples drawn from the same model."
+            },
+            {
+              "Б": "By its log-likelihood under an LM conditioned on an instruction naming the aspect."
+            },
+            {
+              "В": "By a 1–5 rating that an LLM generates after writing chain-of-thought evaluation steps."
+            },
+            {
+              "Г": "By the fraction of the text's atomic facts that are supported by a knowledge source."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Why did ROUGE beat ChatGPT as an evaluator on RealSumm in 'Is ChatGPT a Good NLG Evaluator?'",
+          "options": [
+            {
+              "А": "RealSumm's summaries were too long for ChatGPT's context window to process."
+            },
+            {
+              "Б": "ChatGPT was given no reference text, while ROUGE was given the references."
+            },
+            {
+              "В": "ChatGPT refused to rate RealSumm summaries that were written by other LLMs."
+            },
+            {
+              "Г": "RealSumm's pyramid labels compare with references, favoring lexical overlap."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In Chiang and Lee's 'Can LLMs Be an Alternative to Human Evaluations?', what is the LLM given?",
+          "options": [
+            {
+              "А": "Only the sample to rate, answered with a free-text critique and no numeric scale at all."
+            },
+            {
+              "Б": "A reference text and a candidate text, answered by choosing the better of the two versions."
+            },
+            {
+              "В": "The human raters' scores, answered by predicting which rater gave the highest rating."
+            },
+            {
+              "Г": "The same instructions, sample and questions as human raters, rated on a 5-point scale."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Why did Chiang and Lee hire English teachers rather than Amazon Mechanical Turk workers as human raters?",
+          "options": [
+            {
+              "А": "Mechanical Turk forbids tasks that involve rating text written by language models."
+            },
+            {
+              "Б": "Prior work found crowdworkers unreliable for rating open-ended story quality."
+            },
+            {
+              "В": "English teachers were cheaper than crowdworkers for the 400 stories rated."
+            },
+            {
+              "Г": "Crowdworkers rated every story identically, so their scores had no variance."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "How do Wang et al. ('Large Language Models are not Fair Evaluators') define the conflict rate?",
+          "options": [
+            {
+              "А": "The share of examples whose verdict changes when the two responses are swapped."
+            },
+            {
+              "Б": "The share of examples on which two different LLM judges give different verdicts."
+            },
+            {
+              "В": "The share of examples on which the judge's score differs between two runs."
+            },
+            {
+              "Г": "The share of examples on which the LLM judge disagrees with the human annotators."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Which positional preferences did Wang et al. find in their LLM judges?",
+          "options": [
+            {
+              "А": "Neither favored a position once the response quality gap was small."
+            },
+            {
+              "Б": "GPT-4 favored the second position, while ChatGPT favored the first."
+            },
+            {
+              "В": "GPT-4 favored the first position, while ChatGPT favored the second."
+            },
+            {
+              "Г": "Both GPT-4 and ChatGPT favored the first position by similar amounts."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "When did Wang et al. find that the conflict rate was highest?",
+          "options": [
+            {
+              "А": "When the quality gap between the two responses was small."
+            },
+            {
+              "Б": "When both responses were written by the same model."
+            },
+            {
+              "В": "When the quality gap between the two responses was large."
+            },
+            {
+              "Г": "When the judge was asked to explain its verdict first."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What is Balanced Position Calibration (BPC) in Wang et al.?",
+          "options": [
+            {
+              "А": "Generating evidence before the score and sampling the verdict several times."
+            },
+            {
+              "Б": "Randomizing which response is shown first and keeping a single verdict."
+            },
+            {
+              "В": "Sending the examples with the most uncertain verdicts to human annotators."
+            },
+            {
+              "Г": "Evaluating both orders of the responses and averaging the resulting scores."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "How do Panickssery, Bowman and Feng define self-recognition?",
+          "options": [
+            {
+              "А": "An LLM's tendency to favor its own outputs over texts by other LLMs or humans."
+            },
+            {
+              "Б": "An LLM's ability to explain which parts of a text it would have written itself."
+            },
+            {
+              "В": "An LLM's ability to tell its own outputs apart from texts by other LLMs or humans."
+            },
+            {
+              "Г": "An LLM's tendency to rate its outputs higher after being told it wrote them."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What relationship did Panickssery, Bowman and Feng find between self-recognition and self-preference?",
+          "options": [
+            {
+              "А": "Self-recognition rose with fine-tuning, but self-preference did not change at all."
+            },
+            {
+              "Б": "Fine-tuning that raised self-recognition also raised self-preference, in a linear trend."
+            },
+            {
+              "В": "Fine-tuning that raised self-recognition lowered self-preference, in a linear trend."
+            },
+            {
+              "Г": "Self-preference appeared only in models that could not recognize their own text."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In Huang et al.'s hallucination survey, which two top-level types of hallucination are distinguished?",
+          "options": [
+            {
+              "А": "Factuality hallucination and faithfulness hallucination."
+            },
+            {
+              "Б": "Intrinsic hallucination and extrinsic hallucination."
+            },
+            {
+              "В": "In-context hallucination and pretraining hallucination."
+            },
+            {
+              "Г": "Entity-error hallucination and relation-error hallucination."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "In Huang et al.'s taxonomy, a model asked to translate a question answers it instead. What type of hallucination is this?",
+          "options": [
+            {
+              "А": "A factuality hallucination of the factual-fabrication type."
+            },
+            {
+              "Б": "A factuality hallucination of the factual-contradiction type."
+            },
+            {
+              "В": "A faithfulness hallucination of the instruction-inconsistency type."
+            },
+            {
+              "Г": "A faithfulness hallucination of the context-inconsistency type."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "As Huang et al. take the terms from earlier NLG work, how does intrinsic hallucination differ from extrinsic hallucination?",
+          "options": [
+            {
+              "А": "Intrinsic output contradicts world knowledge; extrinsic output contradicts the source."
+            },
+            {
+              "Б": "Intrinsic output contains reasoning errors; extrinsic output contains factual errors."
+            },
+            {
+              "В": "Intrinsic output cannot be verified from the source; extrinsic output contradicts it."
+            },
+            {
+              "Г": "Intrinsic output contradicts the source; extrinsic output cannot be verified from it."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What key idea does SelfCheckGPT rely on?",
+          "options": [
+            {
+              "А": "Token probabilities from the model reveal which sentences are hallucinated."
+            },
+            {
+              "Б": "Sampled responses agree on facts the model knows and diverge on hallucinated ones."
+            },
+            {
+              "В": "Sampled responses agree on hallucinated facts and diverge on facts the model knows."
+            },
+            {
+              "Г": "Retrieved Wikipedia passages reveal which sentences are hallucinated."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Which SelfCheckGPT variants performed best, according to its authors?",
+          "options": [
+            {
+              "А": "The Prompt variant was most accurate, while NLI offered the best accuracy-cost tradeoff."
+            },
+            {
+              "Б": "The BERTScore variant was most accurate, while QA offered the best tradeoff."
+            },
+            {
+              "В": "The NLI variant was most accurate, while Prompt offered the best accuracy-cost tradeoff."
+            },
+            {
+              "Г": "The n-gram variant was most accurate, while BERTScore offered the best tradeoff."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How is FActScore defined?",
+          "options": [
+            {
+              "А": "The share of reference facts that the response mentions, averaged over every prompt in the dataset."
+            },
+            {
+              "Б": "The share of atomic facts supported by a knowledge source, averaged over every prompt including abstentions."
+            },
+            {
+              "В": "The share of sentences an NLI model marks as entailed by the source, averaged over every response."
+            },
+            {
+              "Г": "The share of atomic facts supported by a knowledge source, averaged over responses that do not abstain."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Which limitation of FActScore do its authors acknowledge?",
+          "options": [
+            {
+              "А": "It works only for search-augmented models that cite the sources they retrieve."
+            },
+            {
+              "Б": "It measures precision, not recall, so abstaining or stating fewer facts can raise it."
+            },
+            {
+              "В": "It requires human annotators for every response, so it cannot scale to new models."
+            },
+            {
+              "Г": "It measures recall, not precision, so longer responses always receive higher scores."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What did FActScore reveal about ChatGPT's biographies?",
+          "options": [
+            {
+              "А": "Its factual precision was far higher for rare entities than for common ones."
+            },
+            {
+              "Б": "Its factual precision rose for facts mentioned later in each biography."
+            },
+            {
+              "В": "Its factual precision was far lower for rare entities than for common ones."
+            },
+            {
+              "Г": "Its factual precision was the same for rare entities and for common ones."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "How does the semantic entropy method of Farquhar et al. detect hallucinations?",
+          "options": [
+            {
+              "А": "It asks the model whether its answer is true and measures entropy over the yes/no outputs."
+            },
+            {
+              "Б": "It groups sampled answers by meaning via mutual entailment and takes entropy over groups."
+            },
+            {
+              "В": "It computes the entropy of next-token probabilities over the words of one greedy answer."
+            },
+            {
+              "Г": "It compares sampled answers with retrieved documents and counts how many contradict them."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Which kind of hallucination is semantic entropy designed to detect?",
+          "options": [
+            {
+              "А": "Refusals in which the model declines to answer a question it could answer."
+            },
+            {
+              "Б": "Unfaithful summaries that contradict a document given in the context."
+            },
+            {
+              "В": "Systematic errors the model repeats consistently from wrong training data."
+            },
+            {
+              "Г": "Confabulations: arbitrary wrong answers that change between samples."
+            }
+          ],
+          "answer": "Г"
+        }
+      ]
+    },
+    {
+      "id": "mas_evaluation",
+      "name": "Evaluating LLM MAS",
+      "questions": [
+        {
+          "question": "Into which three categories does the MAST taxonomy of Cemri et al. ('Why Do Multi-Agent LLM Systems Fail?') group failure modes?",
+          "options": [
+            {
+              "А": "System design issues, inter-agent misalignment, and task verification."
+            },
+            {
+              "Б": "Hallucination, context overflow, and premature termination."
+            },
+            {
+              "В": "Specification errors, coordination errors, and model errors."
+            },
+            {
+              "Г": "Planning failures, communication failures, and tool-use failures."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "In MAST, which category does 'step repetition' belong to?",
+          "options": [
+            {
+              "А": "Tool use and execution."
+            },
+            {
+              "Б": "Inter-agent misalignment."
+            },
+            {
+              "В": "Task verification."
+            },
+            {
+              "Г": "System design issues."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In MAST, which category does 'reasoning-action mismatch' belong to?",
+          "options": [
+            {
+              "А": "Planning and reasoning."
+            },
+            {
+              "Б": "Task verification."
+            },
+            {
+              "В": "Inter-agent misalignment."
+            },
+            {
+              "Г": "System design issues."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In MAST, which category does 'premature termination' belong to?",
+          "options": [
+            {
+              "А": "Inter-agent misalignment."
+            },
+            {
+              "Б": "Task verification."
+            },
+            {
+              "В": "System design issues."
+            },
+            {
+              "Г": "Termination and recovery."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "How was the MAST taxonomy built?",
+          "options": [
+            {
+              "А": "By grounded-theory analysis of 150+ traces, with high inter-annotator agreement."
+            },
+            {
+              "Б": "By surveying developers of seven frameworks about failures they had observed."
+            },
+            {
+              "В": "By an LLM clustering 1,600 traces automatically, without any human annotators."
+            },
+            {
+              "Г": "By adapting an existing software-fault taxonomy to multi-agent LLM systems."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "In MultiAgentBench, how is the KPI computed?",
+          "options": [
+            {
+              "А": "The average of five-point communication and planning scores."
+            },
+            {
+              "Б": "Each agent's share of milestones contributed to, averaged over agents."
+            },
+            {
+              "В": "The fraction of tasks fully completed by the whole team of agents."
+            },
+            {
+              "Г": "The number of surviving villagers minus surviving werewolves."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Which coordination topology performed best in MultiAgentBench's research scenario?",
+          "options": [
+            {
+              "А": "Star."
+            },
+            {
+              "Б": "Tree."
+            },
+            {
+              "В": "Chain."
+            },
+            {
+              "Г": "Graph."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What does Agent-as-a-Judge (Zhuge et al.) add to LLM-as-a-Judge?",
+          "options": [
+            {
+              "А": "A judge that reads only the final output, avoiding bias from intermediate steps."
+            },
+            {
+              "Б": "A panel of LLM judges that debate the final output before agreeing on a single score."
+            },
+            {
+              "В": "An agentic judge that inspects the whole process and gives intermediate feedback."
+            },
+            {
+              "Г": "A fine-tuned judge model trained on human verdicts for each code-generation task."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What is DevAI, the benchmark introduced with Agent-as-a-Judge?",
+          "options": [
+            {
+              "А": "1,200 software prompts in five areas, scored for completeness and executability."
+            },
+            {
+              "Б": "500 human-validated GitHub issues, scored by whether the patch passes tests."
+            },
+            {
+              "В": "55 AI-development tasks with hierarchical requirements linked as a dependency graph."
+            },
+            {
+              "Г": "164 Python problems with unit tests, each scored by Pass@1 on the hidden tests."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "How did Agent-as-a-Judge compare with LLM-as-a-Judge in agreement with the human consensus?",
+          "options": [
+            {
+              "А": "About 90% for both, since the same underlying model was used."
+            },
+            {
+              "Б": "About 70% for Agent-as-a-Judge versus about 90% for LLM-as-a-Judge."
+            },
+            {
+              "В": "About 50% for both, no better than a random judge on DevAI."
+            },
+            {
+              "Г": "About 90% for Agent-as-a-Judge versus about 70% for LLM-as-a-Judge."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Why do the Agent-as-a-Judge authors caution that LLM-as-a-Judge's high alignment on MetaGPT is misleading?",
+          "options": [
+            {
+              "А": "It came from labelling most requirements unmet, exploiting class imbalance."
+            },
+            {
+              "Б": "It came from MetaGPT solving every task, so any judge would agree with humans."
+            },
+            {
+              "В": "It came from MetaGPT's outputs being included in the judge's training data."
+            },
+            {
+              "Г": "It came from the judge reading MetaGPT's trajectories, which other agents lacked."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How is the pass^k robustness metric defined in agent evaluation surveys?",
+          "options": [
+            {
+              "А": "The fraction of k runs in which the agent fails on every task attempted."
+            },
+            {
+              "Б": "The fraction of tasks on which the agent succeeds in all k independent runs."
+            },
+            {
+              "В": "The fraction of tasks on which the agent succeeds in at least one of k runs."
+            },
+            {
+              "Г": "The average success rate of the agent over k independent runs of each task."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Along which two dimensions does Mohammadi et al.'s survey organize LLM agent evaluation?",
+          "options": [
+            {
+              "А": "Evaluation objectives, meaning what to evaluate, and evaluation process, meaning how."
+            },
+            {
+              "Б": "Single-agent evaluation, and multi-agent evaluation of collaborating agents."
+            },
+            {
+              "В": "Static benchmarks evaluated offline, and dynamic benchmarks evaluated online."
+            },
+            {
+              "Г": "Agent capabilities, meaning what agents can do, and applications, meaning where."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Which criticism of current agent benchmarks does Yehudai et al.'s survey make?",
+          "options": [
+            {
+              "А": "Safety metrics dominate the scores, so capability differences between agents disappear."
+            },
+            {
+              "Б": "Binary outcome metrics are too coarse, and scores mix model ability with harness design."
+            },
+            {
+              "В": "Live benchmarks change too often, so their scores cannot be compared over time at all."
+            },
+            {
+              "Г": "Step-level metrics are too fine, and scores hide the cost of running the agent harness."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "How does AgenTracer define the decisive error step in a failed trajectory?",
+          "options": [
+            {
+              "А": "The last step before the system produces its final, incorrect answer."
+            },
+            {
+              "Б": "The step at which the most agents disagree with one another."
+            },
+            {
+              "В": "The step with the lowest model confidence anywhere in the trajectory."
+            },
+            {
+              "Г": "The earliest step whose correction turns the failure into a success."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "How does AgenTracer obtain annotated failure trajectories?",
+          "options": [
+            {
+              "А": "Human annotation of failed traces by three experts over several rounds."
+            },
+            {
+              "Б": "Running each system twice and comparing the two trajectories."
+            },
+            {
+              "В": "Counterfactual replay of failed traces, plus faults injected into good ones."
+            },
+            {
+              "Г": "Asking reasoning LLMs to label failures in traces from Who&When."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In the Who&When failure-attribution study, how does the binary-search method work?",
+          "options": [
+            {
+              "А": "The LLM keeps picking which half of the log holds the error, in about log₂ n calls."
+            },
+            {
+              "Б": "The LLM reads the log one step at a time and stops at the first step it flags."
+            },
+            {
+              "В": "The LLM reads the whole log once and names the responsible agent and step together."
+            },
+            {
+              "Г": "The LLM samples steps at random and ranks them by how likely each is the error."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What did the Who&When study find about automated failure attribution?",
+          "options": [
+            {
+              "А": "Reasoning models such as o1 and R1 reached practical accuracy at both levels."
+            },
+            {
+              "Б": "Step-level accuracy reached about 53.5%, but agent-level accuracy only about 14.2%."
+            },
+            {
+              "В": "Agent-level accuracy reached about 53.5%, but step-level accuracy only about 14.2%."
+            },
+            {
+              "Г": "Every method beat the random baseline at both the agent and the step level."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which trade-off between attribution methods did Who&When report?",
+          "options": [
+            {
+              "А": "Step-by-step reading is the cheapest method and the most accurate at both levels."
+            },
+            {
+              "Б": "Seeing the whole log helps agent-level accuracy; incremental reading helps step-level accuracy."
+            },
+            {
+              "В": "Incremental reading helps agent-level accuracy; seeing the whole log helps step-level accuracy."
+            },
+            {
+              "Г": "Binary search is the most accurate at both levels and also the cheapest method."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "In Huang et al.'s study of resilience to faulty agents, which system structure lost the least performance?",
+          "options": [
+            {
+              "А": "Hierarchical, with a drop of about 23.7%."
+            },
+            {
+              "Б": "Linear, with a drop of about 5.5%."
+            },
+            {
+              "В": "Flat, with a drop of about 5.5%."
+            },
+            {
+              "Г": "Hierarchical, with a drop of about 5.5%."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "How do AutoTransform and AutoInject differ in Huang et al.'s resilience study?",
+          "options": [
+            {
+              "А": "AutoInject rewrites an agent's profile to be faulty; AutoTransform inserts errors into messages."
+            },
+            {
+              "Б": "AutoTransform adds syntactic errors to code; AutoInject adds semantic errors to text."
+            },
+            {
+              "В": "AutoTransform rewrites an agent's profile to be faulty; AutoInject inserts errors into messages."
+            },
+            {
+              "Г": "AutoTransform removes an agent from the system; AutoInject adds a new faulty agent."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "How do the Challenger and Inspector defences differ in Huang et al.'s resilience study?",
+          "options": [
+            {
+              "А": "Challenger replaces the faulty agent; Inspector restarts the task after an error."
+            },
+            {
+              "Б": "Challenger lets every agent question others' messages; Inspector adds an agent that reviews them."
+            },
+            {
+              "В": "Challenger and Inspector are both extra agents, differing only in their prompts."
+            },
+            {
+              "Г": "Inspector lets every agent question others' messages; Challenger adds an agent that reviews them."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What surprising effect of injected errors did Huang et al. report for some systems?",
+          "options": [
+            {
+              "А": "Errors sometimes improved results, which the authors attribute to double-checking."
+            },
+            {
+              "Б": "Errors always lowered performance by the same amount, regardless of structure."
+            },
+            {
+              "В": "Errors had no effect on code generation, which was the least sensitive task."
+            },
+            {
+              "Г": "Errors improved syntactic correctness but always hurt semantic correctness."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "What did Smit et al.'s 'Should we be going MAD?' conclude about multi-agent debate?",
+          "options": [
+            {
+              "А": "It beat all other strategies on MedQA without any hyperparameter tuning at all."
+            },
+            {
+              "Б": "It matched single agents on medical data but beat them on every non-medical dataset."
+            },
+            {
+              "В": "It reliably beat self-consistency and ensembling on every dataset that was tested."
+            },
+            {
+              "Г": "It did not reliably beat self-consistency or ensembling, though tuning helped some."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What is 'agreement modulation' in Smit et al.?",
+          "options": [
+            {
+              "А": "Weighting each agent's vote by how often it agreed with the majority."
+            },
+            {
+              "Б": "Stopping the debate once all agents give the same answer in a round."
+            },
+            {
+              "В": "Replacing an agent whenever it disagrees with the judge too often."
+            },
+            {
+              "Г": "Prompting debaters to agree with the others a set percentage of the time."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What are the three agents of AgentEval (Arabzadeh et al.)?",
+          "options": [
+            {
+              "А": "A CriticAgent scoring solutions, a QuantifierAgent counting errors, and a VerifierAgent running tests."
+            },
+            {
+              "Б": "A UserProxyAgent running code, an AssistantAgent writing it, and a ManagerAgent ordering speakers."
+            },
+            {
+              "В": "A CriticAgent proposing criteria, a QuantifierAgent scoring them, and a VerifierAgent checking them."
+            },
+            {
+              "Г": "A PlannerAgent splitting the task, a SolverAgent solving it, and a JudgeAgent scoring the answer."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "In ChatEval, what happened when all agents were given the same role prompt?",
+          "options": [
+            {
+              "А": "Performance stayed the same, showing that roles have no effect on accuracy."
+            },
+            {
+              "Б": "Performance fell to the single-agent level, showing diverse roles are essential."
+            },
+            {
+              "В": "Performance rose for GPT-4 but fell for ChatGPT, showing a model effect."
+            },
+            {
+              "Г": "Performance rose above the diverse-role setup, showing roles add only noise."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Which communication strategy worked best in ChatEval's ablation on FairEval?",
+          "options": [
+            {
+              "А": "One-by-one, in which agents speak in turn and see earlier replies."
+            },
+            {
+              "Б": "Simultaneous-talk with a summarizer that condenses each round."
+            },
+            {
+              "В": "Simultaneous-talk, in which all agents reply to a shared buffer."
+            },
+            {
+              "Г": "Free discussion until the agents agree on a single verdict."
+            }
+          ],
+          "answer": "А"
+        }
+      ]
+    },
+    {
+      "id": "eval_statistics",
+      "name": "Evaluation reliability and statistics",
+      "questions": [
+        {
+          "question": "In Miller's 'Adding Error Bars to Evals', what is the standard error of the mean score for binary (correct/incorrect) questions?",
+          "options": [
+            {
+              "А": "p(1 − p) / n, where p is the share correct and n the number of questions."
+            },
+            {
+              "Б": "sqrt(p(1 − p)) / n², where p is the share correct and n the number of questions."
+            },
+            {
+              "В": "sqrt(p / n), where p is the share correct and n the number of questions."
+            },
+            {
+              "Г": "sqrt(p(1 − p) / n), where p is the share correct and n the number of questions."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Under the CLT approach Miller recommends, how is a 95% confidence interval for an eval score formed?",
+          "options": [
+            {
+              "А": "The mean score plus or minus 2.58 standard errors."
+            },
+            {
+              "Б": "The mean score plus or minus 1.96 standard deviations."
+            },
+            {
+              "В": "The mean score plus or minus 1.96 standard errors."
+            },
+            {
+              "Г": "The mean score plus or minus one standard error."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "When does Miller recommend clustered standard errors?",
+          "options": [
+            {
+              "А": "When every question is answered by several different models in the same run."
+            },
+            {
+              "Б": "When questions come in related groups, such as several questions on one passage."
+            },
+            {
+              "В": "When the eval has fewer than 1,000 questions and the CLT may therefore fail."
+            },
+            {
+              "Г": "When scores are binary rather than continuous, as in most multiple-choice evals."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What happens if naive standard errors are reported for an eval with clustered questions?",
+          "options": [
+            {
+              "А": "The error bars come out too narrow, overstating confidence in the score."
+            },
+            {
+              "Б": "The mean score is biased upward, though the error bars stay correct."
+            },
+            {
+              "В": "The error bars come out too wide, understating confidence in the score."
+            },
+            {
+              "Г": "The mean score is biased downward, though the error bars stay correct."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Why does Miller recommend comparing two models with paired differences on the same questions?",
+          "options": [
+            {
+              "А": "Their scores are independent, so pairing doubles the effective sample size for free."
+            },
+            {
+              "Б": "Their scores are usually correlated, so pairing removes shared variance from the estimate."
+            },
+            {
+              "В": "Pairing removes the need for a standard error, since differences are exact."
+            },
+            {
+              "Г": "Pairing makes the comparison robust to clustering, so cluster corrections are unnecessary."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "For two models evaluated independently, what is the standard error of the difference in their scores?",
+          "options": [
+            {
+              "А": "sqrt(SE_A² + SE_B²)."
+            },
+            {
+              "Б": "|SE_A − SE_B|."
+            },
+            {
+              "В": "sqrt(SE_A + SE_B)."
+            },
+            {
+              "Г": "SE_A + SE_B."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Which advice does Miller give about reducing variance from the model's sampling?",
+          "options": [
+            {
+              "А": "Lower the sampling temperature to zero, since that removes variance with no side effects."
+            },
+            {
+              "Б": "Drop questions whose answers vary between samples, since they add only noise."
+            },
+            {
+              "В": "Resample several answers per question or use next-token probabilities, not lower temperature."
+            },
+            {
+              "Г": "Add more questions until the variance from sampling becomes negligible on its own."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "According to standard power analysis, as used by Miller, how does the number of questions needed change if the minimum detectable effect is halved?",
+          "options": [
+            {
+              "А": "It stays the same, because n depends only on α and power."
+            },
+            {
+              "Б": "It roughly doubles, because n scales with 1/δ."
+            },
+            {
+              "В": "It roughly halves, because n scales with δ."
+            },
+            {
+              "Г": "It roughly quadruples, because n scales with 1/δ²."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "In what sense does Miller treat an eval as an experiment?",
+          "options": [
+            {
+              "А": "Its prompts are viewed as fixed, so the only randomness lies in the model's weights."
+            },
+            {
+              "Б": "Its human graders are viewed as a sample from all graders who could have been hired."
+            },
+            {
+              "В": "Its questions are viewed as a sample from a super-population of possible questions."
+            },
+            {
+              "Г": "Its models are viewed as a random sample from all models that could have been trained."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "How is Cohen's kappa computed?",
+          "options": [
+            {
+              "А": "κ = p_o / p_e, observed agreement divided by agreement expected by chance."
+            },
+            {
+              "Б": "κ = (p_o − p_e) / (1 − p_e), observed agreement corrected for chance."
+            },
+            {
+              "В": "κ = (1 − p_o) / (1 − p_e), disagreement relative to chance disagreement."
+            },
+            {
+              "Г": "κ = p_o − p_e, observed agreement minus agreement expected by chance."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "What does a Cohen's kappa of 0 mean?",
+          "options": [
+            {
+              "А": "The raters agree exactly as often as expected by chance."
+            },
+            {
+              "Б": "The raters never agree on any of the items they rate."
+            },
+            {
+              "В": "The raters agree on exactly half of the items they rate."
+            },
+            {
+              "Г": "The raters' labels are perfectly negatively correlated."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Why is raw percent agreement a misleading measure of agreement between an LLM judge and humans?",
+          "options": [
+            {
+              "А": "It ignores the order of items, so ranking errors are not counted at all."
+            },
+            {
+              "Б": "It requires more than two raters, so it cannot compare a judge with one human."
+            },
+            {
+              "В": "It treats ordinal labels as numbers, so near-misses count as full agreement."
+            },
+            {
+              "Г": "Some agreement occurs by chance, and much more so when one label dominates."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "Why can two raters with 95% observed agreement still have a low Cohen's kappa?",
+          "options": [
+            {
+              "А": "When raters agree often, kappa penalizes them for lacking independent judgment."
+            },
+            {
+              "Б": "When raters label many items, kappa shrinks toward zero because of the larger sample size."
+            },
+            {
+              "В": "When there are only two categories, kappa is capped at one half of the observed agreement."
+            },
+            {
+              "Г": "When one category is very prevalent, chance agreement is also high, leaving little to correct."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What advantage does Krippendorff's alpha have over Cohen's kappa?",
+          "options": [
+            {
+              "А": "It handles any number of raters, missing ratings and different levels of measurement."
+            },
+            {
+              "Б": "It always gives higher values than kappa, so it is less sensitive to prevalence."
+            },
+            {
+              "В": "It is limited to two raters but extends kappa to continuous numeric ratings."
+            },
+            {
+              "Г": "It requires no estimate of chance agreement, so it is simpler to compute by hand."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How is Krippendorff's alpha defined?",
+          "options": [
+            {
+              "А": "α = (p_o − p_e) / p_e, observed agreement above chance, relative to chance."
+            },
+            {
+              "Б": "α = 1 − D_o / D_e, one minus observed over chance-expected disagreement."
+            },
+            {
+              "В": "α = 1 − p_o, one minus the observed share of items on which the raters agree."
+            },
+            {
+              "Г": "α = D_o / D_e, observed disagreement divided by disagreement expected by chance."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "Why use weighted kappa for ordinal ratings such as 1–5 scores?",
+          "options": [
+            {
+              "А": "It converts ratings to ranks, so it measures monotonic association rather than agreement."
+            },
+            {
+              "Б": "It weights raters by their experience, so expert ratings count more than novices'."
+            },
+            {
+              "В": "It gives partial credit for near-misses instead of treating every disagreement as equal."
+            },
+            {
+              "Г": "It weights items by difficulty, so hard items count more toward the agreement."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "What does a negative Cohen's kappa indicate?",
+          "options": [
+            {
+              "А": "The raters agree on fewer than half of the items."
+            },
+            {
+              "Б": "The raters agree less often than chance would predict."
+            },
+            {
+              "В": "One rater is consistently stricter than the other."
+            },
+            {
+              "Г": "The computation failed because of missing ratings."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "How is Spearman's rank correlation related to Pearson's correlation?",
+          "options": [
+            {
+              "А": "It is Pearson's correlation squared, so it is never negative."
+            },
+            {
+              "Б": "It is Pearson's correlation computed on the logarithms of the values."
+            },
+            {
+              "В": "It is Pearson's correlation computed on the ranks of the values."
+            },
+            {
+              "Г": "It is Pearson's correlation after removing the largest outliers."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "Which relationship between a judge's scores and human scores does Spearman's correlation detect that Pearson's may understate?",
+          "options": [
+            {
+              "А": "A monotonic but non-linear relationship."
+            },
+            {
+              "Б": "A linear but non-monotonic relationship."
+            },
+            {
+              "В": "A relationship present only in the ties."
+            },
+            {
+              "Г": "A relationship with no consistent direction."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "How is Kendall's tau (tau-a) computed?",
+          "options": [
+            {
+              "А": "One minus six times the sum of squared rank differences over n(n² − 1)."
+            },
+            {
+              "Б": "Concordant pairs divided by the number of discordant pairs observed."
+            },
+            {
+              "В": "The covariance of the ranks divided by the product of their variances."
+            },
+            {
+              "Г": "(Concordant pairs − discordant pairs) divided by the total number of pairs."
+            }
+          ],
+          "answer": "Г"
+        },
+        {
+          "question": "What is the purpose of Kendall's tau-b?",
+          "options": [
+            {
+              "А": "It adjusts tau for clustering, which occurs when items come from one source."
+            },
+            {
+              "Б": "It adjusts tau for ties, which are common when ratings use a few discrete levels."
+            },
+            {
+              "В": "It adjusts tau for missing ratings, which occur when raters skip items."
+            },
+            {
+              "Г": "It adjusts tau for sample size, which otherwise inflates small-sample values."
+            }
+          ],
+          "answer": "Б"
+        },
+        {
+          "question": "When is the formula ρ = 1 − 6Σd² / (n(n² − 1)) for Spearman's correlation exact?",
+          "options": [
+            {
+              "А": "When there are no tied ranks among the values."
+            },
+            {
+              "Б": "When both variables follow a normal distribution."
+            },
+            {
+              "В": "When the sample contains at least thirty observations."
+            },
+            {
+              "Г": "When the relationship between the variables is linear."
+            }
+          ],
+          "answer": "А"
+        },
+        {
+          "question": "Why might Spearman's correlation be preferred over Pearson's when scores contain outliers?",
+          "options": [
+            {
+              "А": "Ranks make the coefficient follow a normal distribution exactly."
+            },
+            {
+              "Б": "Ranks turn outliers into ties, which the coefficient then ignores."
+            },
+            {
+              "В": "Ranks limit the influence of extreme values on the coefficient."
+            },
+            {
+              "Г": "Ranks remove the outliers from the data before computing it."
+            }
+          ],
+          "answer": "В"
+        },
+        {
+          "question": "An LLM judge shows high system-level correlation with humans but low sample-level correlation. What does this imply?",
+          "options": [
+            {
+              "А": "It judges individual outputs well but cannot be trusted to rank whole systems."
+            },
+            {
+              "Б": "It agrees with humans only because the systems compared were of equal quality."
+            },
+            {
+              "В": "It must have a position bias, since that is the only cause of such a gap."
+            },
+            {
+              "Г": "It ranks whole systems well but is unreliable for judging individual outputs."
+            }
+          ],
+          "answer": "Г"
+        }
+      ]
+    }
+  ]
+}

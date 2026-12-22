@@ -2,7 +2,8 @@
 
 A GTK4 desktop app for drilling multiple-choice exam banks. Questions are
 grouped into **subjects**, each holding one or more **tests**. The repo ships
-one subject, *Методологія наукових досліджень*, with 8 tests (660 questions). It shuffles
+two subjects: *Методологія наукових досліджень*, with 8 tests (660 questions), and
+*LLM and MAS*, with 8 tests (259 questions, in English). It shuffles
 questions and options on every attempt, can reveal a single answer or score a
 whole test, remembers your results between sessions, and can re-serve exactly
 the questions you got wrong.
